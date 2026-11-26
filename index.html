@@ -126,6 +126,38 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-sage-200 selection:text-sage-800">
 
+  <!-- Optional PIN Lock Screen Overlay -->
+  <div id="pinLockScreen" class="fixed inset-0 z-50 hidden bg-gradient-to-br from-sage-800 via-sage-700 to-sage-800 text-white flex flex-col items-center justify-center p-6">
+    <img src="logo.png" alt="Logo Aden & Olaa" class="w-16 h-16 rounded-2xl object-cover shadow-lg border border-goldSoft-400/50 mb-3" />
+    <h2 class="font-editorial text-2xl font-bold">Aden &amp; Olaa</h2>
+    <p class="text-xs text-sage-100 mt-1 mb-5 text-center">Masukkan PIN 4 digit untuk membuka tabungan bersama</p>
+
+    <div class="flex items-center gap-3 mb-5">
+      <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/25 border border-white/50"></span>
+      <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/25 border border-white/50"></span>
+      <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/25 border border-white/50"></span>
+      <span class="pin-dot w-3.5 h-3.5 rounded-full bg-white/25 border border-white/50"></span>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 w-full max-w-[240px]">
+      <button type="button" onclick="window._pinDigit('1')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">1</button>
+      <button type="button" onclick="window._pinDigit('2')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">2</button>
+      <button type="button" onclick="window._pinDigit('3')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">3</button>
+      <button type="button" onclick="window._pinDigit('4')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">4</button>
+      <button type="button" onclick="window._pinDigit('5')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">5</button>
+      <button type="button" onclick="window._pinDigit('6')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">6</button>
+      <button type="button" onclick="window._pinDigit('7')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">7</button>
+      <button type="button" onclick="window._pinDigit('8')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">8</button>
+      <button type="button" onclick="window._pinDigit('9')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">9</button>
+      <button type="button" onclick="window._pinClear()" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 text-xs font-semibold active:scale-95 transition">Hapus</button>
+      <button type="button" onclick="window._pinDigit('0')" class="h-14 rounded-2xl bg-white/15 hover:bg-white/25 font-bold text-lg active:scale-95 transition">0</button>
+      <button type="button" onclick="window._pinBack()" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 flex items-center justify-center active:scale-95 transition">
+        <i class="ph-bold ph-backspace text-xl"></i>
+      </button>
+    </div>
+    <p id="pinErrorMsg" class="text-xs text-amber-200 font-semibold mt-4 h-4"></p>
+  </div>
+
   <!-- Main Mobile-First App Container -->
   <div class="max-w-lg mx-auto min-h-screen relative bg-cream shadow-xl shadow-sage-800/5 flex flex-col">
 
@@ -149,8 +181,11 @@
           </div>
         </div>
 
-        <!-- Add to Home Screen Button -->
+        <!-- PIN & Add to Home Screen Buttons -->
         <div class="flex items-center gap-1.5">
+          <button onclick="openPinModal()" title="Atur PIN Kunci Aplikasi" class="p-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 border border-sage-200 transition active:scale-95">
+            <i id="pinHeaderIcon" class="ph-bold ph-lock-open text-sm"></i>
+          </button>
           <button onclick="openPwaModal()" class="flex items-center gap-1 bg-goldSoft-100 hover:bg-amber-100 text-amber-900 border border-goldSoft-400/40 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95 shadow-xs">
             <i class="ph-bold ph-device-mobile text-sm text-goldSoft-600"></i>
             <span>Pasang HP</span>
@@ -303,6 +338,18 @@
           </button>
         </div>
 
+        <!-- Recent Activity Log Card -->
+        <div class="bg-white rounded-3xl p-4 border border-sage-200/70 shadow-xs">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-sage-800 flex items-center gap-1.5">
+              <i class="ph-duotone ph-clock-counter-clockwise text-base text-sage-600"></i>
+              <span>Riwayat Aktivitas Berdua</span>
+            </h3>
+            <span id="activityCountBadge" class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Terbaru</span>
+          </div>
+          <div id="activityLogContainer" class="space-y-2 text-xs"></div>
+        </div>
+
       </section>
 
       <!-- ========================================================= -->
@@ -364,10 +411,21 @@
               <button type="button" onclick="setQuickAmount(2000000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+2 Juta</button>
             </div>
 
-            <div>
-              <label for="inputNote" class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Singkat (Opsional)</label>
-              <input type="text" id="inputNote" placeholder="Contoh: Tabungan gajian bulan ini"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sage-600 focus:ring-2 focus:ring-sage-600/20 outline-none text-xs text-slate-700 transition" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label for="inputPos" class="block text-[11px] font-semibold text-slate-600 mb-1">Pos Prioritas</label>
+                <select id="inputPos" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-xs font-semibold text-slate-700 bg-white">
+                  <option value="Tabungan Umum">Tabungan Umum</option>
+                  <option value="Mahar & Cincin">Mahar &amp; Cincin</option>
+                  <option value="DP Gedung & Katering">DP Gedung &amp; Katering</option>
+                  <option value="Seserahan & Acara">Seserahan &amp; Acara</option>
+                </select>
+              </div>
+              <div>
+                <label for="inputNote" class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Singkat (Opsional)</label>
+                <input type="text" id="inputNote" placeholder="Contoh: Gajian bulan ini"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sage-600 focus:ring-2 focus:ring-sage-600/20 outline-none text-xs text-slate-700 transition" />
+              </div>
             </div>
 
             <button type="submit" id="btnSubmitSavings" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sage-600 to-sage-700 hover:from-sage-700 hover:to-sage-800 text-white font-bold text-xs shadow-md shadow-sage-600/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
@@ -384,7 +442,15 @@
               <h3 class="font-bold text-sm text-sage-800">Tabel Riwayat Tabungan</h3>
               <p class="text-[11px] text-slate-500">Klik baris untuk lihat detail / hapus jika salah</p>
             </div>
-            <span id="tableEntryCount" class="text-xs font-bold bg-white text-sage-700 px-2.5 py-1 rounded-full border border-sage-200">0 Data</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="exportSummaryText()" title="Salin Ringkasan Teks" class="p-1.5 rounded-lg bg-white border border-sage-200 text-sage-700 hover:bg-sage-100 text-xs active:scale-95">
+                <i class="ph-bold ph-copy"></i>
+              </button>
+              <button onclick="exportSavingsCsv()" title="Download CSV" class="p-1.5 rounded-lg bg-white border border-sage-200 text-sage-700 hover:bg-sage-100 text-xs active:scale-95">
+                <i class="ph-bold ph-download-simple"></i>
+              </button>
+              <span id="tableEntryCount" class="text-xs font-bold bg-white text-sage-700 px-2.5 py-1 rounded-full border border-sage-200">0 Data</span>
+            </div>
           </div>
 
           <div class="overflow-x-auto">
@@ -489,6 +555,17 @@
             </div>
           </div>
 
+          <!-- Monthly Savings Target Reminder -->
+          <div class="mt-3 p-3 rounded-2xl bg-cream border border-sage-200/60 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold text-sage-800">Target Menabung Bulanan</div>
+              <div id="monthlyTargetDisplay" class="text-[11px] text-slate-500">Target bulan ini: Rp 2.000.000</div>
+            </div>
+            <button onclick="openMonthlyTargetModal()" class="px-2.5 py-1.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-semibold text-[11px] transition active:scale-95">
+              Atur Target
+            </button>
+          </div>
+
           <div id="simAdviceBox" class="mt-3 p-3 rounded-2xl bg-sage-50 border border-sage-200/70 text-[11px] text-sage-800 flex items-start gap-2">
             <i class="ph-fill ph-lightbulb text-base text-goldSoft-600 shrink-0 mt-0.5"></i>
             <span id="simAdviceText">Menghitung rekomendasi tabungan bulanan kalian...</span>
@@ -503,7 +580,7 @@
               </div>
               <div>
                 <h3 class="font-bold text-sm text-slate-800">Daftar &amp; Kontak Vendor</h3>
-                <p class="text-[11px] text-slate-500">Simpan info WO, MUA, Katering &amp; status DP</p>
+                <p class="text-[11px] text-slate-500">Simpan info WO, MUA, Katering, DP &amp; jatuh tempo</p>
               </div>
             </div>
             <button onclick="openVendorModal()" class="text-xs font-semibold bg-roseDust-500 hover:bg-roseDust-600 text-white px-3 py-1.5 rounded-xl transition active:scale-95 flex items-center gap-1">
@@ -562,6 +639,42 @@
     <div class="bg-sage-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-sage-600">
       <i class="ph-fill ph-check-circle text-emerald-400 text-base"></i>
       <span id="toastMessage">Tersimpan!</span>
+    </div>
+  </div>
+
+  <!-- Modal: PIN Setup -->
+  <div id="modal-pin" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-tab">
+      <h3 class="font-editorial text-xl font-bold text-sage-800 mb-1">PIN Kunci Aplikasi</h3>
+      <p class="text-xs text-slate-500 mb-4">Atur PIN 4 digit di HP ini agar data tabungan lebih terjaga.</p>
+      <form id="pinSetupForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">PIN 4 Digit (Kosongkan untuk menonaktifkan)</label>
+          <input type="password" id="inputPinCode" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="Contoh: 1212" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-sm font-bold tracking-widest text-center text-slate-800" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-pin')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs">Simpan PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Monthly Savings Target -->
+  <div id="modal-monthly-target" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-tab">
+      <h3 class="font-editorial text-xl font-bold text-sage-800 mb-1">Target Tabungan Bulanan</h3>
+      <p class="text-xs text-slate-500 mb-4">Pantau apakah setoran bulan ini sudah sesuai target berdua.</p>
+      <form id="monthlyTargetForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Target per Bulan (Rp)</label>
+          <input type="text" id="inputMonthlyTarget" inputmode="numeric" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-sm font-bold text-slate-800" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-monthly-target')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs">Simpan</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -698,11 +811,29 @@
     </div>
   </div>
 
+  <!-- Modal: Actual Cost When Checking Off Item -->
+  <div id="modal-actual-cost" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-tab">
+      <h3 class="font-editorial text-xl font-bold text-sage-800 mb-1">Konfirmasi Perlengkapan Siap</h3>
+      <p id="actualCostItemLabel" class="text-xs text-slate-500 mb-3">Catat biaya aktual (boleh dikosongkan untuk pakai estimasi).</p>
+      <form id="actualCostForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Aktual Terbeli (Rp)</label>
+          <input type="text" id="inputActualCost" inputmode="numeric" placeholder="Otomatis pakai estimasi jika kosong" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-xs font-bold text-slate-800" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-actual-cost')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs">Tandai Siap ✓</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Modal: Add Vendor -->
   <div id="modal-vendor" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-tab">
       <h3 class="font-editorial text-xl font-bold text-sage-800 mb-1">Tambah Catatan Vendor</h3>
-      <p class="text-xs text-slate-500 mb-4">Catat kontak vendor agar mudah dihubungi berdua.</p>
+      <p class="text-xs text-slate-500 mb-4">Catat kontak, nominal DP, dan jadwal pelunasan vendor.</p>
       <form id="vendorForm" class="space-y-3">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Vendor</label>
@@ -720,6 +851,16 @@
               <option value="Sudah DP">Sudah DP</option>
               <option value="Lunas">Lunas</option>
             </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal DP (Rp)</label>
+            <input type="text" id="inputVendorDp" inputmode="numeric" placeholder="1.000.000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Jatuh Tempo</label>
+            <input type="date" id="inputVendorDue" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs" />
           </div>
         </div>
         <div>
@@ -743,12 +884,28 @@
       </div>
       <div id="detailAmount" class="text-2xl font-bold text-slate-800 mt-1">Rp 0</div>
       <div id="detailDate" class="text-xs text-slate-500 mt-0.5">Tanggal</div>
-      <div id="detailNote" class="mt-3 p-2.5 rounded-xl bg-slate-50 text-xs text-slate-600 border border-slate-100">Catatan</div>
+      <div id="detailPos" class="text-[11px] font-semibold text-sage-700 mt-1">Pos: Tabungan Umum</div>
+      <div id="detailNote" class="mt-2.5 p-2.5 rounded-xl bg-slate-50 text-xs text-slate-600 border border-slate-100">Catatan</div>
       <div class="flex gap-2 mt-4">
         <button onclick="closeModal('modal-entry-detail')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Tutup</button>
         <button id="btnConfirmDeleteEntry" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs flex items-center justify-center gap-1">
           <i class="ph-bold ph-trash"></i> Hapus Data
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Generic Delete Confirmation -->
+  <div id="modal-confirm-delete" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl animate-tab text-center">
+      <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto mb-2.5">
+        <i class="ph-bold ph-warning"></i>
+      </div>
+      <h3 class="font-bold text-sm text-slate-800">Yakin ingin menghapus?</h3>
+      <p id="confirmDeleteDesc" class="text-xs text-slate-500 mt-1 mb-4">Item ini akan dihapus dari daftar bersama.</p>
+      <div class="flex gap-2">
+        <button type="button" onclick="closeModal('modal-confirm-delete')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Batal</button>
+        <button type="button" id="btnExecuteDelete" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs">Ya, Hapus</button>
       </div>
     </div>
   </div>
@@ -773,6 +930,7 @@
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const ROOM_ID = "aden-olaa-wedding";
+    const PIN_STORAGE_KEY = "ao_wedding_pin_v1";
     const PROJECT_FIREBASE_CONFIG = {
       apiKey: "AIzaSyASmHPJf97fh784FSZw3JWN-1yBVQUSV74",
       authDomain: "weplanner-63948.firebaseapp.com",
@@ -792,29 +950,33 @@
       settings: {
         weddingDate: "2026-12-12",
         venueNote: "Akad & Resepsi Pernikahan",
-        targetSavings: 50000000
+        targetSavings: 50000000,
+        monthlyTarget: 2000000
       },
       savings: [],
       checklist: [],
       vendors: [],
+      activities: [],
       timelineDone: {}
     };
 
     let currentChecklistFilter = "all";
     let deferredInstallPrompt = null;
+    let pendingCheckItem = null;
+    let enteredPin = "";
 
     const DEFAULT_CHECKLIST = [
-      { name: "Mahar / Mas Kawin", category: "Utama & Akad", cost: 5000000, checked: false, checkedBy: "" },
-      { name: "Cincin Nikah (Sepasang)", category: "Utama & Akad", cost: 6500000, checked: false, checkedBy: "" },
-      { name: "Uang Awal / DP Gedung & Katering", category: "Utama & Akad", cost: 15000000, checked: false, checkedBy: "" },
-      { name: "Buku Nikah & Administrasi KUA", category: "Utama & Akad", cost: 600000, checked: false, checkedBy: "" },
-      { name: "Perangkat Alat Sholat", category: "Seserahan & Pakaian", cost: 850000, checked: false, checkedBy: "" },
-      { name: "Makeup & Skincare", category: "Seserahan & Pakaian", cost: 1500000, checked: false, checkedBy: "" },
-      { name: "Pakaian & Sepatu Pesta", category: "Seserahan & Pakaian", cost: 2500000, checked: false, checkedBy: "" },
-      { name: "Tas & Aksesoris", category: "Seserahan & Pakaian", cost: 1200000, checked: false, checkedBy: "" },
-      { name: "Dekorasi & Pelaminan", category: "Acara & Dokumentasi", cost: 8000000, checked: false, checkedBy: "" },
-      { name: "Fotografer & Videografer", category: "Acara & Dokumentasi", cost: 4500000, checked: false, checkedBy: "" },
-      { name: "Undangan & Souvenir", category: "Acara & Dokumentasi", cost: 3000000, checked: false, checkedBy: "" }
+      { name: "Mahar / Mas Kawin", category: "Utama & Akad", cost: 5000000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Cincin Nikah (Sepasang)", category: "Utama & Akad", cost: 6500000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Uang Awal / DP Gedung & Katering", category: "Utama & Akad", cost: 15000000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Buku Nikah & Administrasi KUA", category: "Utama & Akad", cost: 600000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Perangkat Alat Sholat", category: "Seserahan & Pakaian", cost: 850000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Makeup & Skincare", category: "Seserahan & Pakaian", cost: 1500000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Pakaian & Sepatu Pesta", category: "Seserahan & Pakaian", cost: 2500000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Tas & Aksesoris", category: "Seserahan & Pakaian", cost: 1200000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Dekorasi & Pelaminan", category: "Acara & Dokumentasi", cost: 8000000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Fotografer & Videografer", category: "Acara & Dokumentasi", cost: 4500000, actualCost: 0, checked: false, checkedBy: "" },
+      { name: "Undangan & Souvenir", category: "Acara & Dokumentasi", cost: 3000000, actualCost: 0, checked: false, checkedBy: "" }
     ];
 
     const TIMELINE_STEPS = [
@@ -826,7 +988,86 @@
     ];
 
     // =========================================================
-    // FORMATTING HELPERS
+    // PIN LOCK HELPERS
+    // =========================================================
+    function getSavedPin() {
+      try {
+        return localStorage.getItem(PIN_STORAGE_KEY) || "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function setSavedPin(pin) {
+      try {
+        if (pin) localStorage.setItem(PIN_STORAGE_KEY, pin);
+        else localStorage.removeItem(PIN_STORAGE_KEY);
+      } catch (_) {}
+      updatePinIcon();
+    }
+
+    function updatePinIcon() {
+      const icon = document.getElementById("pinHeaderIcon");
+      if (!icon) return;
+      icon.className = getSavedPin() ? "ph-bold ph-lock text-sm text-sage-800" : "ph-bold ph-lock-open text-sm";
+    }
+
+    function initPinGate() {
+      updatePinIcon();
+      const pin = getSavedPin();
+      if (pin && pin.length === 4) {
+        enteredPin = "";
+        renderPinDots();
+        document.getElementById("pinErrorMsg").textContent = "";
+        document.getElementById("pinLockScreen").classList.remove("hidden");
+      }
+    }
+
+    function renderPinDots() {
+      const dots = document.querySelectorAll("#pinLockScreen .pin-dot");
+      dots.forEach((dot, idx) => {
+        if (idx < enteredPin.length) {
+          dot.className = "pin-dot w-3.5 h-3.5 rounded-full bg-goldSoft-400 border border-goldSoft-100 transition";
+        } else {
+          dot.className = "pin-dot w-3.5 h-3.5 rounded-full bg-white/25 border border-white/50 transition";
+        }
+      });
+    }
+
+    window._pinDigit = function (d) {
+      if (enteredPin.length >= 4) return;
+      enteredPin += d;
+      renderPinDots();
+      document.getElementById("pinErrorMsg").textContent = "";
+
+      if (enteredPin.length === 4) {
+        const expected = getSavedPin();
+        if (enteredPin === expected) {
+          document.getElementById("pinLockScreen").classList.add("hidden");
+          enteredPin = "";
+        } else {
+          document.getElementById("pinErrorMsg").textContent = "PIN salah, coba lagi";
+          setTimeout(() => {
+            enteredPin = "";
+            renderPinDots();
+          }, 250);
+        }
+      }
+    };
+
+    window._pinClear = function () {
+      enteredPin = "";
+      renderPinDots();
+      document.getElementById("pinErrorMsg").textContent = "";
+    };
+
+    window._pinBack = function () {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinDots();
+    };
+
+    // =========================================================
+    // FORMATTING & ACTIVITY HELPERS
     // =========================================================
     function formatRupiah(num) {
       const n = Number(num) || 0;
@@ -863,6 +1104,18 @@
       return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "2-digit" });
     }
 
+    function formatTimeAgo(ts) {
+      if (!ts) return "Baru saja";
+      const diffSec = Math.max(0, Math.floor((Date.now() - Number(ts)) / 1000));
+      if (diffSec < 60) return "Baru saja";
+      const mins = Math.floor(diffSec / 60);
+      if (mins < 60) return `${mins} mnt lalu`;
+      const hours = Math.floor(mins / 60);
+      if (hours < 24) return `${hours} jam lalu`;
+      const days = Math.floor(hours / 24);
+      return `${days} hr lalu`;
+    }
+
     function showToast(msg) {
       const box = document.getElementById("toastBox");
       const text = document.getElementById("toastMessage");
@@ -873,6 +1126,39 @@
         box.classList.remove("opacity-100", "translate-y-0");
         box.classList.add("opacity-0", "-translate-y-2");
       }, 2400);
+    }
+
+    function askDeleteConfirm(desc, onConfirm) {
+      document.getElementById("confirmDeleteDesc").textContent = desc;
+      const btn = document.getElementById("btnExecuteDelete");
+      btn.onclick = async () => {
+        closeModal("modal-confirm-delete");
+        await onConfirm();
+      };
+      document.getElementById("modal-confirm-delete").classList.remove("hidden");
+    }
+
+    async function recordActivity(actor, text) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
+      const entry = {
+        id: "act_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        actor: actor || "Bersama",
+        text,
+        createdAt: Date.now()
+      };
+      const nextList = [entry, ...(appState.activities || [])].slice(0, 20);
+      appState.activities = nextList;
+
+      if (isCloudReady && currentUser) {
+        try {
+          const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_rooms", ROOM_ID);
+          await setDoc(docRef, { activities: nextList }, { merge: true });
+        } catch (e) {
+          console.error("Activity sync error:", e);
+        }
+      } else {
+        renderActivityLog();
+      }
     }
 
     // =========================================================
@@ -914,7 +1200,9 @@
             weddingDate: "2026-12-12",
             venueNote: "Akad & Resepsi Pernikahan",
             targetSavings: 50000000,
+            monthlyTarget: 2000000,
             timelineDone: {},
+            activities: [],
             seeded: true
           });
           for (let i = 0; i < DEFAULT_CHECKLIST.length; i++) {
@@ -933,7 +1221,9 @@
             appState.settings.weddingDate = data.weddingDate || "2026-12-12";
             appState.settings.venueNote = data.venueNote || "Akad & Resepsi Pernikahan";
             appState.settings.targetSavings = Number(data.targetSavings) || 50000000;
+            appState.settings.monthlyTarget = Number(data.monthlyTarget) || 2000000;
             appState.timelineDone = data.timelineDone || {};
+            appState.activities = Array.isArray(data.activities) ? data.activities : [];
             renderAll();
           }
         }, (err) => {
@@ -1009,13 +1299,14 @@
     // =========================================================
     // CRUD OPERATIONS (CLOUD SYNCED)
     // =========================================================
-    async function addSavingEntry(saver, amount, date, note) {
+    async function addSavingEntry(saver, amount, date, note, pos) {
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       const payload = {
         roomId: ROOM_ID,
         saver,
         amount: Number(amount),
         date,
+        pos: pos || "Tabungan Umum",
         note: note.trim(),
         createdAt: Date.now()
       };
@@ -1027,36 +1318,63 @@
         appState.savings.push({ id: "loc_" + Date.now(), ...payload });
         renderAll();
       }
+      await recordActivity(saver, `menabung ${formatRupiah(amount)} (${payload.pos})`);
       showToast(`Tabungan ${saver} (${formatRupiah(amount)}) tersimpan!`);
     }
 
-    async function deleteSavingEntry(id) {
+    async function deleteSavingEntry(entry) {
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       if (isCloudReady && currentUser) {
-        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_savings", id);
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_savings", entry.id);
         await deleteDoc(docRef);
       } else {
-        appState.savings = appState.savings.filter((s) => s.id !== id);
+        appState.savings = appState.savings.filter((s) => s.id !== entry.id);
         renderAll();
       }
+      await recordActivity(entry.saver || "Bersama", `menghapus setoran ${formatRupiah(entry.amount)}`);
       showToast("Data tabungan dihapus");
     }
 
-    async function toggleChecklistItem(id, currentChecked) {
+    async function handleChecklistClick(item) {
+      if (!item.checked) {
+        pendingCheckItem = item;
+        document.getElementById("actualCostItemLabel").textContent =
+          `${item.name} — Estimasi: ${formatRupiah(item.cost)}`;
+        document.getElementById("inputActualCost").value =
+          item.actualCost > 0 ? Number(item.actualCost).toLocaleString("id-ID") : "";
+        document.getElementById("modal-actual-cost").classList.remove("hidden");
+      } else {
+        await applyChecklistToggle(item, false, 0);
+      }
+    }
+
+    async function applyChecklistToggle(item, newChecked, actualCostVal) {
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
-      const newVal = !currentChecked;
+      const finalActual = newChecked ? (Number(actualCostVal) || Number(item.cost) || 0) : 0;
+
       if (isCloudReady && currentUser) {
-        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_checklist", id);
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_checklist", item.id);
         await updateDoc(docRef, {
-          checked: newVal,
+          checked: newChecked,
+          actualCost: finalActual,
           updatedAt: Date.now()
         });
       } else {
-        const item = appState.checklist.find((i) => i.id === id);
-        if (item) item.checked = newVal;
+        const target = appState.checklist.find((i) => i.id === item.id);
+        if (target) {
+          target.checked = newChecked;
+          target.actualCost = finalActual;
+        }
         renderAll();
       }
-      if (newVal) showToast("Alhamdulillah, 1 perlengkapan siap! ✓");
+
+      if (newChecked) {
+        await recordActivity("Bersama", `menandai siap: ${item.name} (${formatRupiah(finalActual)})`);
+        showToast("Alhamdulillah, 1 perlengkapan siap! ✓");
+      } else {
+        await recordActivity("Bersama", `membatalkan ceklis: ${item.name}`);
+        showToast("Ceklis dibatalkan");
+      }
     }
 
     async function addChecklistItem(name, category, cost) {
@@ -1066,6 +1384,7 @@
         name,
         category,
         cost: Number(cost) || 0,
+        actualCost: 0,
         checked: false,
         order: appState.checklist.length + 1,
         createdAt: Date.now()
@@ -1077,22 +1396,24 @@
         appState.checklist.push({ id: "chk_" + Date.now(), ...payload });
         renderAll();
       }
+      await recordActivity("Bersama", `menambah perlengkapan: ${name}`);
       showToast("Item perlengkapan ditambahkan!");
     }
 
-    async function deleteChecklistItem(id) {
+    async function deleteChecklistItem(item) {
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       if (isCloudReady && currentUser) {
-        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_checklist", id);
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_checklist", item.id);
         await deleteDoc(docRef);
       } else {
-        appState.checklist = appState.checklist.filter((i) => i.id !== id);
+        appState.checklist = appState.checklist.filter((i) => i.id !== item.id);
         renderAll();
       }
+      await recordActivity("Bersama", `menghapus item: ${item.name}`);
       showToast("Item dihapus");
     }
 
-    async function updateRoomSettings(partialData) {
+    async function updateRoomSettings(partialData, logMsg) {
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       Object.assign(appState.settings, partialData);
       if (isCloudReady && currentUser) {
@@ -1101,12 +1422,15 @@
       } else {
         renderAll();
       }
+      if (logMsg) await recordActivity("Bersama", logMsg);
       showToast("Pengaturan diperbarui!");
     }
 
     async function toggleTimelineStep(stepId) {
+      const step = TIMELINE_STEPS.find((s) => s.id === stepId);
+      const nextVal = !appState.timelineDone[stepId];
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
-      const updated = { ...appState.timelineDone, [stepId]: !appState.timelineDone[stepId] };
+      const updated = { ...appState.timelineDone, [stepId]: nextVal };
       appState.timelineDone = updated;
       if (isCloudReady && currentUser) {
         const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_rooms", ROOM_ID);
@@ -1114,9 +1438,12 @@
       } else {
         renderAll();
       }
+      if (step) {
+        await recordActivity("Bersama", `${nextVal ? "menyelesaikan" : "membuka"} tahap: ${step.title}`);
+      }
     }
 
-    async function addVendor(name, role, status, contact) {
+    async function addVendor(name, role, status, contact, dpAmount, dueDate) {
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       const payload = {
         roomId: ROOM_ID,
@@ -1124,6 +1451,8 @@
         role,
         status,
         contact,
+        dpAmount: Number(dpAmount) || 0,
+        dueDate: dueDate || "",
         createdAt: Date.now()
       };
       if (isCloudReady && currentUser) {
@@ -1133,33 +1462,38 @@
         appState.vendors.push({ id: "vnd_" + Date.now(), ...payload });
         renderAll();
       }
+      await recordActivity("Bersama", `menambah vendor ${name} (${status})`);
       showToast("Vendor berhasil disimpan!");
     }
 
     async function cycleVendorStatus(id, currentStatus) {
       const order = ["Survei", "Sudah DP", "Lunas"];
       const nextStatus = order[(order.indexOf(currentStatus) + 1) % order.length];
+      const vendor = appState.vendors.find((x) => x.id === id);
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       if (isCloudReady && currentUser) {
         const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_vendors", id);
         await updateDoc(docRef, { status: nextStatus });
-      } else {
-        const v = appState.vendors.find((x) => x.id === id);
-        if (v) v.status = nextStatus;
+      } else if (vendor) {
+        vendor.status = nextStatus;
         renderAll();
+      }
+      if (vendor) {
+        await recordActivity("Bersama", `mengubah status ${vendor.name} menjadi ${nextStatus}`);
       }
       showToast(`Status vendor: ${nextStatus}`);
     }
 
-    async function deleteVendor(id) {
+    async function deleteVendor(vendor) {
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       if (isCloudReady && currentUser) {
-        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_vendors", id);
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_vendors", vendor.id);
         await deleteDoc(docRef);
       } else {
-        appState.vendors = appState.vendors.filter((x) => x.id !== id);
+        appState.vendors = appState.vendors.filter((x) => x.id !== vendor.id);
         renderAll();
       }
+      await recordActivity("Bersama", `menghapus vendor ${vendor.name}`);
       showToast("Vendor dihapus");
     }
 
@@ -1170,6 +1504,35 @@
       renderDashboardAndSavings();
       renderChecklist();
       renderPlanner();
+      renderActivityLog();
+    }
+
+    function renderActivityLog() {
+      const box = document.getElementById("activityLogContainer");
+      if (!box) return;
+      const list = (appState.activities || []).slice(0, 5);
+      if (list.length === 0) {
+        box.innerHTML = `<p class="text-[11px] text-slate-400 py-1">Belum ada aktivitas tercatat. Setiap input atau ceklis berdua akan muncul di sini.</p>`;
+        return;
+      }
+      box.innerHTML = list.map((act) => {
+        const isAden = act.actor === "Aden";
+        const isOlaa = act.actor === "Olaa";
+        const badgeClass = isAden
+          ? "bg-sage-100 text-sage-800"
+          : isOlaa
+            ? "bg-roseDust-100 text-roseDust-600"
+            : "bg-slate-100 text-slate-700";
+        return `
+          <div class="flex items-center justify-between gap-2 py-1.5 border-b border-slate-100 last:border-b-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${badgeClass}">${escapeHtml(act.actor)}</span>
+              <span class="text-[11px] text-slate-700 truncate">${escapeHtml(act.text)}</span>
+            </div>
+            <span class="text-[10px] text-slate-400 shrink-0">${formatTimeAgo(act.createdAt)}</span>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderDashboardAndSavings() {
@@ -1209,6 +1572,10 @@
           tr.className = "hover:bg-sage-50/70 active:bg-sage-100/70 cursor-pointer transition";
           tr.onclick = () => openEntryDetail(entry);
 
+          const metaBits = [entry.pos && entry.pos !== "Tabungan Umum" ? entry.pos : "", entry.note || ""]
+            .filter(Boolean)
+            .join(" • ");
+
           tr.innerHTML = `
             <td class="py-2.5 px-2.5 text-center font-semibold text-slate-500">
               <div>${idx + 1}</div>
@@ -1216,11 +1583,11 @@
             </td>
             <td class="py-2.5 px-2.5 font-semibold ${isAden ? "text-sage-700" : "text-slate-300"}">
               ${isAden ? formatRupiah(amt) : "-"}
-              ${isAden && entry.note ? `<div class="text-[10px] font-normal text-slate-400 truncate max-w-[95px]">${escapeHtml(entry.note)}</div>` : ""}
+              ${isAden && metaBits ? `<div class="text-[10px] font-normal text-slate-400 truncate max-w-[95px]">${escapeHtml(metaBits)}</div>` : ""}
             </td>
             <td class="py-2.5 px-2.5 font-semibold ${!isAden ? "text-roseDust-600" : "text-slate-300"}">
               ${!isAden ? formatRupiah(amt) : "-"}
-              ${!isAden && entry.note ? `<div class="text-[10px] font-normal text-slate-400 truncate max-w-[95px]">${escapeHtml(entry.note)}</div>` : ""}
+              ${!isAden && metaBits ? `<div class="text-[10px] font-normal text-slate-400 truncate max-w-[95px]">${escapeHtml(metaBits)}</div>` : ""}
             </td>
             <td class="py-2.5 px-3 text-right font-bold text-slate-800">
               ${formatRupiah(runningBalance)}
@@ -1276,9 +1643,10 @@
       let totalEstCost = 0;
       let totalPaidCost = 0;
       appState.checklist.forEach((item) => {
-        const c = Number(item.cost) || 0;
-        totalEstCost += c;
-        if (item.checked) totalPaidCost += c;
+        const est = Number(item.cost) || 0;
+        const paid = Number(item.actualCost) > 0 ? Number(item.actualCost) : est;
+        totalEstCost += est;
+        if (item.checked) totalPaidCost += paid;
       });
 
       document.getElementById("dashChecklistSummary").textContent = `${checkedItems} dari ${totalItems} item sudah siap`;
@@ -1338,8 +1706,13 @@
               : "bg-cream/50 hover:bg-cream border-slate-200/70"
           }`;
 
+          const actualVal = Number(item.actualCost) || 0;
+          const costInfo = item.checked && actualVal > 0 && actualVal !== Number(item.cost)
+            ? `Aktual: <strong>${formatRupiah(actualVal)}</strong> (Est: ${formatRupiah(item.cost)})`
+            : `Est: ${formatRupiah(item.cost)}`;
+
           row.innerHTML = `
-            <div class="flex items-center gap-3 flex-1 min-w-0" onclick="window._toggleCheck('${item.id}', ${item.checked})">
+            <div class="flex items-center gap-3 flex-1 min-w-0" onclick="window._toggleCheckById('${item.id}')">
               <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition ${
                 item.checked
                   ? "bg-sage-600 text-white shadow-xs"
@@ -1352,12 +1725,12 @@
                   ${escapeHtml(item.name)}
                 </div>
                 <div class="flex items-center gap-2 mt-0.5">
-                  <span class="text-[10px] text-slate-500">Est: ${formatRupiah(item.cost)}</span>
+                  <span class="text-[10px] text-slate-500">${costInfo}</span>
                   ${item.checked ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Siap ✓</span>` : ""}
                 </div>
               </div>
             </div>
-            <button onclick="event.stopPropagation(); window._deleteCheck('${item.id}')" class="p-1.5 text-slate-300 hover:text-rose-500 transition ml-1" title="Hapus item">
+            <button onclick="event.stopPropagation(); window._deleteCheckById('${item.id}')" class="p-1.5 text-slate-300 hover:text-rose-500 transition ml-1" title="Hapus item">
               <i class="ph ph-trash text-sm"></i>
             </button>
           `;
@@ -1390,6 +1763,17 @@
         diffBadge.className = "font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700";
       }
 
+      // Monthly savings target progress for current month
+      const nowYm = new Date().toISOString().slice(0, 7);
+      const monthlySaved = appState.savings
+        .filter((s) => String(s.date || "").startsWith(nowYm))
+        .reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+      const mTarget = Number(appState.settings.monthlyTarget) || 2000000;
+      const mStatus = monthlySaved >= mTarget
+        ? `<span class="text-emerald-700 font-semibold">Tercapai bulan ini (${formatRupiah(monthlySaved)}) ✓</span>`
+        : `Bulan ini: <strong>${formatRupiah(monthlySaved)}</strong> / ${formatRupiah(mTarget)}`;
+      document.getElementById("monthlyTargetDisplay").innerHTML = mStatus;
+
       const targetDate = new Date(appState.settings.weddingDate + "T00:00:00");
       const now = new Date();
       const monthsLeft = Math.max(1, Math.round((targetDate - now) / (1000 * 60 * 60 * 24 * 30)));
@@ -1418,24 +1802,34 @@
           if (v.status === "Sudah DP") statusStyle = "bg-amber-100 text-amber-800";
           if (v.status === "Lunas") statusStyle = "bg-emerald-100 text-emerald-700";
 
+          const digits = String(v.contact || "").replace(/[^0-9]/g, "");
+          const waNumber = digits.startsWith("0") ? "62" + digits.slice(1) : digits;
+          const waBtn = waNumber.length >= 9
+            ? `<a href="https://wa.me/${waNumber}" target="_blank" rel="noopener" class="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 hover:bg-emerald-100" title="Chat WhatsApp"><i class="ph-bold ph-whatsapp-logo text-sm"></i></a>`
+            : "";
+
+          const dpText = Number(v.dpAmount) > 0 ? ` • DP: ${formatRupiah(v.dpAmount)}` : "";
+          const dueText = v.dueDate ? ` • Jatuh tempo: ${formatShortDate(v.dueDate)}` : "";
+
           const card = document.createElement("div");
           card.className = "flex items-center justify-between p-3 rounded-2xl bg-cream/70 border border-sage-200/60";
           card.innerHTML = `
             <div class="min-w-0 pr-2">
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(v.name)}</span>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">${escapeHtml(v.role)}</span>
               </div>
-              <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+              <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1 flex-wrap">
                 <i class="ph ph-phone"></i>
-                <span>${escapeHtml(v.contact || "Belum ada kontak")}</span>
+                <span>${escapeHtml(v.contact || "Belum ada kontak")}${dpText}${dueText}</span>
               </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex items-center gap-1 shrink-0">
+              ${waBtn}
               <button onclick="window._cycleVendor('${v.id}', '${v.status}')" class="text-[10px] font-bold px-2.5 py-1 rounded-full ${statusStyle} transition active:scale-95" title="Klik untuk ubah status">
                 ${escapeHtml(v.status)}
               </button>
-              <button onclick="window._deleteVendor('${v.id}')" class="p-1 text-slate-300 hover:text-rose-500">
+              <button onclick="window._deleteVendorById('${v.id}')" class="p-1 text-slate-300 hover:text-rose-500">
                 <i class="ph ph-trash text-sm"></i>
               </button>
             </div>
@@ -1476,6 +1870,67 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+
+    // =========================================================
+    // EXPORT HELPERS (CSV & WHATSAPP SUMMARY)
+    // =========================================================
+    window.exportSavingsCsv = function () {
+      const rows = [["No", "Tanggal", "Aden", "Olaa", "Pos", "Catatan", "Saldo"]];
+      let bal = 0;
+      appState.savings.forEach((s, idx) => {
+        const amt = Number(s.amount) || 0;
+        bal += amt;
+        const adenVal = s.saver === "Aden" ? amt : 0;
+        const olaaVal = s.saver !== "Aden" ? amt : 0;
+        rows.push([
+          idx + 1,
+          s.date || "",
+          adenVal,
+          olaaVal,
+          s.pos || "Tabungan Umum",
+          (s.note || "").replace(/"/g, '""'),
+          bal
+        ]);
+      });
+      const csvContent = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("
+");
+      const blob = new Blob(["﻿" + csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tabungan-aden-olaa.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File CSV tabungan diunduh!");
+    };
+
+    window.exportSummaryText = function () {
+      const adenSum = appState.savings.filter((s) => s.saver === "Aden").reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const olaaSum = appState.savings.filter((s) => s.saver !== "Aden").reduce((a, b) => a + (Number(b.amount) || 0), 0);
+      const total = adenSum + olaaSum;
+      const doneItems = appState.checklist.filter((i) => i.checked).length;
+      const summary = [
+        `*Rekap Tabungan Nikah Aden & Olaa*`,
+        `Tanggal Akad: ${formatDateIndo(appState.settings.weddingDate)}`,
+        `• Aden: ${formatRupiah(adenSum)}`,
+        `• Olaa: ${formatRupiah(olaaSum)}`,
+        `• Total Tabungan: *${formatRupiah(total)}*`,
+        `• Target: ${formatRupiah(appState.settings.targetSavings)}`,
+        `• Perlengkapan Siap: ${doneItems}/${appState.checklist.length} item`
+      ].join("
+");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).catch(() => {});
+      }
+      const temp = document.createElement("textarea");
+      temp.value = summary;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("Ringkasan disalin ke clipboard!");
+    };
 
     // =========================================================
     // COUNTDOWN TIMER LOOP
@@ -1548,6 +2003,16 @@
     window.openPwaModal = () => document.getElementById("modal-pwa").classList.remove("hidden");
     window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
 
+    window.openPinModal = () => {
+      document.getElementById("inputPinCode").value = getSavedPin();
+      document.getElementById("modal-pin").classList.remove("hidden");
+    };
+
+    window.openMonthlyTargetModal = () => {
+      document.getElementById("inputMonthlyTarget").value = (appState.settings.monthlyTarget || 2000000).toLocaleString("id-ID");
+      document.getElementById("modal-monthly-target").classList.remove("hidden");
+    };
+
     window.openTargetModal = () => {
       document.getElementById("inputTargetAmount").value = appState.settings.targetSavings.toLocaleString("id-ID");
       document.getElementById("modal-target").classList.remove("hidden");
@@ -1579,12 +2044,16 @@
 
       document.getElementById("detailAmount").textContent = formatRupiah(entry.amount);
       document.getElementById("detailDate").textContent = formatDateIndo(entry.date);
+      document.getElementById("detailPos").textContent = `Pos: ${entry.pos || "Tabungan Umum"}`;
       document.getElementById("detailNote").textContent = entry.note || "Tidak ada catatan tambahan.";
 
       const delBtn = document.getElementById("btnConfirmDeleteEntry");
-      delBtn.onclick = async () => {
-        await deleteSavingEntry(entry.id);
+      delBtn.onclick = () => {
         closeModal("modal-entry-detail");
+        askDeleteConfirm(
+          `Setoran ${entry.saver} sebesar ${formatRupiah(entry.amount)} akan dihapus.`,
+          () => deleteSavingEntry(entry)
+        );
       };
 
       document.getElementById("modal-entry-detail").classList.remove("hidden");
@@ -1600,27 +2069,78 @@
       showToast("Link aplikasi berhasil disalin!");
     };
 
-    window._toggleCheck = toggleChecklistItem;
-    window._deleteCheck = deleteChecklistItem;
+    window._toggleCheckById = async function (id) {
+      const item = appState.checklist.find((i) => i.id === id);
+      if (item) await handleChecklistClick(item);
+    };
+
+    window._deleteCheckById = function (id) {
+      const item = appState.checklist.find((i) => i.id === id);
+      if (!item) return;
+      askDeleteConfirm(`Perlengkapan "${item.name}" akan dihapus.`, () => deleteChecklistItem(item));
+    };
+
     window._cycleVendor = cycleVendorStatus;
-    window._deleteVendor = deleteVendor;
+
+    window._deleteVendorById = function (id) {
+      const v = appState.vendors.find((x) => x.id === id);
+      if (!v) return;
+      askDeleteConfirm(`Vendor "${v.name}" akan dihapus.`, () => deleteVendor(v));
+    };
 
     // =========================================================
     // FORM SUBMISSIONS & PWA INSTALL HANDLER
     // =========================================================
     document.addEventListener("DOMContentLoaded", () => {
+      initPinGate();
+
       const todayIso = new Date().toISOString().split("T")[0];
       document.getElementById("inputDate").value = todayIso;
 
       formatInputLive(document.getElementById("inputAmount"));
       formatInputLive(document.getElementById("inputTargetAmount"));
+      formatInputLive(document.getElementById("inputMonthlyTarget"));
       formatInputLive(document.getElementById("inputItemCost"));
+      formatInputLive(document.getElementById("inputActualCost"));
+      formatInputLive(document.getElementById("inputVendorDp"));
+
+      document.getElementById("pinSetupForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pinVal = document.getElementById("inputPinCode").value.trim();
+        if (pinVal && !/^\d{4}$/.test(pinVal)) {
+          showToast("PIN harus 4 angka");
+          return;
+        }
+        setSavedPin(pinVal);
+        closeModal("modal-pin");
+        showToast(pinVal ? "PIN 4 digit diaktifkan di HP ini!" : "PIN dinonaktifkan");
+      });
+
+      document.getElementById("monthlyTargetForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const val = parseRupiahInput(document.getElementById("inputMonthlyTarget").value);
+        if (val > 0) {
+          await updateRoomSettings({ monthlyTarget: val }, `mengatur target tabungan bulanan ${formatRupiah(val)}`);
+          closeModal("modal-monthly-target");
+        }
+      });
+
+      document.getElementById("actualCostForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!pendingCheckItem) return;
+        const rawActual = parseRupiahInput(document.getElementById("inputActualCost").value);
+        const itemRef = pendingCheckItem;
+        pendingCheckItem = null;
+        closeModal("modal-actual-cost");
+        await applyChecklistToggle(itemRef, true, rawActual);
+      });
 
       document.getElementById("savingsForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const saver = document.querySelector('input[name="saver"]:checked').value;
         const amount = parseRupiahInput(document.getElementById("inputAmount").value);
         const date = document.getElementById("inputDate").value;
+        const pos = document.getElementById("inputPos").value;
         const note = document.getElementById("inputNote").value;
 
         if (amount <= 0) {
@@ -1628,7 +2148,7 @@
           return;
         }
 
-        await addSavingEntry(saver, amount, date, note);
+        await addSavingEntry(saver, amount, date, note, pos);
         document.getElementById("inputAmount").value = "";
         document.getElementById("inputNote").value = "";
       });
@@ -1637,7 +2157,7 @@
         e.preventDefault();
         const newTarget = parseRupiahInput(document.getElementById("inputTargetAmount").value);
         if (newTarget > 0) {
-          await updateRoomSettings({ targetSavings: newTarget });
+          await updateRoomSettings({ targetSavings: newTarget }, `mengubah target total menjadi ${formatRupiah(newTarget)}`);
           closeModal("modal-target");
         }
       });
@@ -1650,7 +2170,7 @@
           await updateRoomSettings({
             weddingDate: newDate,
             venueNote: newNote || "Akad & Resepsi Pernikahan"
-          });
+          }, `mengatur tanggal akad ${formatShortDate(newDate)}`);
           closeModal("modal-date");
         }
       });
@@ -1671,9 +2191,11 @@
         const name = document.getElementById("inputVendorName").value.trim();
         const role = document.getElementById("inputVendorRole").value.trim();
         const status = document.getElementById("inputVendorStatus").value;
+        const dpAmount = parseRupiahInput(document.getElementById("inputVendorDp").value);
+        const dueDate = document.getElementById("inputVendorDue").value;
         const contact = document.getElementById("inputVendorContact").value.trim();
         if (name && role) {
-          await addVendor(name, role, status, contact);
+          await addVendor(name, role, status, contact, dpAmount, dueDate);
           closeModal("modal-vendor");
         }
       });
