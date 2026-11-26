@@ -4,19 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Aden & Olaa — Wedding Planner & Tabungan Nikah</title>
-  
+
   <!-- PWA & Mobile App Meta Tags -->
   <meta name="theme-color" content="#5F7A61" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Aden & Olaa" />
   <meta name="mobile-web-app-capable" content="yes" />
-  
-  <!-- Ikon untuk tab browser & Android -->
-<link rel="icon" type="image/png" href="logo.png" />
 
-<!-- Ikon khusus saat di-Add to Home Screen di iPhone/iPad -->
-<link rel="apple-touch-icon" href="logo.png" />
+  <!-- Ikon untuk tab browser & Android -->
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Ikon khusus saat di-Add to Home Screen di iPhone/iPad -->
+  <link rel="apple-touch-icon" href="logo.png" />
 
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,7 +75,6 @@
     .font-editorial {
       font-family: 'Cormorant Garamond', serif;
     }
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -134,24 +133,23 @@
     <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-sage-200/60 px-4 pt-3 pb-2.5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <!-- LOGO BARU DI SINI -->
-          <img 
-            src="logo.png" 
-            alt="Logo Aden & Olaa" 
+          <img
+            src="logo.png"
+            alt="Logo Aden & Olaa"
             class="w-10 h-10 rounded-2xl object-cover shadow-sm border border-goldSoft-400/40"
           />
           <div>
             <div class="flex items-center gap-1.5">
               <h1 class="font-editorial font-bold text-xl leading-none text-sage-800">Aden &amp; Olaa</h1>
               <span id="syncStatusDot" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sage-100 text-sage-700" title="Status Sinkronisasi Cloud">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Menghubungkan...
               </span>
             </div>
             <p class="text-[11px] text-sage-600 font-medium mt-0.5">Wedding Journey &amp; Tabungan Bersama</p>
           </div>
         </div>
 
-        <!-- Add to Home Screen & Room Info Button -->
+        <!-- Add to Home Screen Button -->
         <div class="flex items-center gap-1.5">
           <button onclick="openPwaModal()" class="flex items-center gap-1 bg-goldSoft-100 hover:bg-amber-100 text-amber-900 border border-goldSoft-400/40 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95 shadow-xs">
             <i class="ph-bold ph-device-mobile text-sm text-goldSoft-600"></i>
@@ -168,10 +166,9 @@
       <!-- TAB 1: DASHBOARD / RINGKASAN (HOME)                       -->
       <!-- ========================================================= -->
       <section id="tab-home" class="space-y-4 animate-tab">
-        
+
         <!-- Wedding Countdown Hero Card -->
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sage-700 via-sage-600 to-sage-800 text-white p-5 shadow-lg shadow-sage-700/20">
-          <!-- Decorative floral/ring SVG overlay -->
           <svg class="absolute -right-6 -bottom-6 w-36 h-36 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="none">
             <circle cx="42" cy="55" r="24" stroke="currentColor" stroke-width="5"/>
             <circle cx="62" cy="45" r="24" stroke="currentColor" stroke-width="5"/>
@@ -190,7 +187,6 @@
             </button>
           </div>
 
-          <!-- Countdown Boxes -->
           <div class="grid grid-cols-4 gap-2 mt-4 relative z-10">
             <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-2 text-center border border-white/10">
               <div id="cd-days" class="text-xl font-bold leading-tight">0</div>
@@ -228,7 +224,6 @@
             <span id="dashSavingsPercent" class="font-bold text-sage-700 bg-sage-100 px-2 py-0.5 rounded-full">0%</span>
           </div>
 
-          <!-- Progress Bar -->
           <div class="w-full h-3.5 bg-sage-100 rounded-full overflow-hidden mt-3 p-0.5 border border-sage-200/70">
             <div id="dashSavingsBar" class="h-full bg-gradient-to-r from-sage-500 via-sage-600 to-goldSoft-400 rounded-full transition-all duration-700" style="width: 0%"></div>
           </div>
@@ -241,7 +236,6 @@
 
         <!-- Breakdown Aden vs Olaa -->
         <div class="grid grid-cols-2 gap-3">
-          <!-- Aden Card -->
           <div class="bg-white rounded-3xl p-4 border border-sage-200/70 shadow-xs">
             <div class="flex items-center gap-2 mb-2">
               <div class="w-8 h-8 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center font-bold text-xs">
@@ -259,7 +253,6 @@
             <div id="dashAdenShareText" class="text-[10px] text-slate-500 mt-1">0% dari total</div>
           </div>
 
-          <!-- Olaa Card -->
           <div class="bg-white rounded-3xl p-4 border border-roseDust-200/80 shadow-xs">
             <div class="flex items-center gap-2 mb-2">
               <div class="w-8 h-8 rounded-full bg-roseDust-100 text-roseDust-600 flex items-center justify-center font-bold text-xs">
@@ -316,8 +309,7 @@
       <!-- TAB 2: TABUNGAN (TABEL NO | ADEN | OLAA | JUMLAH)         -->
       <!-- ========================================================= -->
       <section id="tab-savings" class="hidden space-y-4 animate-tab">
-        
-        <!-- Quick Input Form Card -->
+
         <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <h2 class="font-editorial text-xl font-bold text-sage-800 flex items-center gap-2">
@@ -328,7 +320,6 @@
           </div>
 
           <form id="savingsForm" class="space-y-3">
-            <!-- Selector Aden / Olaa -->
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Siapa yang menabung?</label>
               <div class="grid grid-cols-2 gap-2">
@@ -349,7 +340,6 @@
               </div>
             </div>
 
-            <!-- Nominal & Tanggal -->
             <div class="grid grid-cols-12 gap-2">
               <div class="col-span-7">
                 <label for="inputAmount" class="block text-[11px] font-semibold text-slate-600 mb-1">Jumlah (Rp)</label>
@@ -366,7 +356,6 @@
               </div>
             </div>
 
-            <!-- Quick Nominal Chips -->
             <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
               <button type="button" onclick="setQuickAmount(100000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+100rb</button>
               <button type="button" onclick="setQuickAmount(250000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+250rb</button>
@@ -375,7 +364,6 @@
               <button type="button" onclick="setQuickAmount(2000000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+2 Juta</button>
             </div>
 
-            <!-- Note -->
             <div>
               <label for="inputNote" class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Singkat (Opsional)</label>
               <input type="text" id="inputNote" placeholder="Contoh: Tabungan gajian bulan ini"
@@ -409,9 +397,7 @@
                   <th class="py-2.5 px-3 text-right font-semibold text-amber-200">Jumlah (Saldo)</th>
                 </tr>
               </thead>
-              <tbody id="savingsTableBody" class="divide-y divide-slate-100 text-xs">
-                <!-- Rows dynamically rendered here -->
-              </tbody>
+              <tbody id="savingsTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
               <tfoot class="bg-sage-50 border-t-2 border-sage-300 font-bold text-xs">
                 <tr>
                   <td class="py-3 px-2.5 text-center text-sage-800">∑</td>
@@ -430,8 +416,7 @@
       <!-- TAB 3: PERLENGKAPAN & SESERAHAN (CEKLIS INTERAKTIF)       -->
       <!-- ========================================================= -->
       <section id="tab-checklist" class="hidden space-y-4 animate-tab">
-        
-        <!-- Checklist Header & Progress -->
+
         <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-2">
             <div>
@@ -444,7 +429,6 @@
             </button>
           </div>
 
-          <!-- Progress Bar -->
           <div class="mt-3 bg-sage-50 p-3 rounded-2xl border border-sage-100">
             <div class="flex items-center justify-between text-xs mb-1.5">
               <span id="checklistProgressLabel" class="font-semibold text-sage-800">0 dari 0 perlengkapan siap</span>
@@ -459,7 +443,6 @@
             </div>
           </div>
 
-          <!-- Filter Pills -->
           <div class="flex items-center gap-1.5 mt-3 overflow-x-auto pb-1">
             <button onclick="setChecklistFilter('all')" id="filter-all" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-sage-700 text-white transition">Semua</button>
             <button onclick="setChecklistFilter('pending')" id="filter-pending" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 transition">Belum Siap</button>
@@ -467,10 +450,7 @@
           </div>
         </div>
 
-        <!-- Categorized Checklist Container -->
-        <div id="checklistContainer" class="space-y-4">
-          <!-- Rendered dynamically via JS -->
-        </div>
+        <div id="checklistContainer" class="space-y-4"></div>
 
       </section>
 
@@ -478,8 +458,7 @@
       <!-- TAB 4: REKOMENDASI (BUDGETING, TIMELINE & VENDOR)         -->
       <!-- ========================================================= -->
       <section id="tab-planner" class="hidden space-y-4 animate-tab">
-        
-        <!-- 1. Simulasi Kecukupan Dana (Budgeting vs Savings) -->
+
         <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
           <div class="flex items-center gap-2 mb-3">
             <div class="w-8 h-8 rounded-xl bg-goldSoft-100 text-goldSoft-600 flex items-center justify-center text-lg">
@@ -516,7 +495,6 @@
           </div>
         </div>
 
-        <!-- 2. Catatan & Kontak Vendor Nikah -->
         <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <div class="flex items-center gap-2">
@@ -533,12 +511,9 @@
             </button>
           </div>
 
-          <div id="vendorListContainer" class="space-y-2.5">
-            <!-- Vendors rendered dynamically -->
-          </div>
+          <div id="vendorListContainer" class="space-y-2.5"></div>
         </div>
 
-        <!-- 3. Timeline Persiapan Nikah (H-12 Bulan s/d Hari-H) -->
         <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
           <div class="flex items-center gap-2 mb-3">
             <div class="w-8 h-8 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center text-lg">
@@ -550,16 +525,14 @@
             </div>
           </div>
 
-          <div id="timelineContainer" class="space-y-2.5">
-            <!-- Timeline steps rendered dynamically -->
-          </div>
+          <div id="timelineContainer" class="space-y-2.5"></div>
         </div>
 
       </section>
 
     </main>
 
-    <!-- Bottom Navigation Bar (Native Mobile App Style) -->
+    <!-- Bottom Navigation Bar -->
     <nav class="fixed bottom-0 left-0 right-0 z-40 max-w-lg mx-auto bg-white/95 backdrop-blur-md border-t border-sage-200/80 nav-safe-bottom shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
       <div class="grid grid-cols-4 h-16">
         <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center gap-1 text-sage-700 transition">
@@ -584,10 +557,6 @@
 
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODALS & CUSTOM TOAST NOTIFICATIONS                       -->
-  <!-- ========================================================= -->
-
   <!-- Toast Message Box -->
   <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
     <div class="bg-sage-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-sage-600">
@@ -601,7 +570,11 @@
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl animate-tab">
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-sage-700 text-cream flex items-center justify-center font-editorial font-bold text-base">A&amp;O</div>
+          <img
+            src="logo.png"
+            alt="Logo Aden & Olaa"
+            class="w-10 h-10 rounded-2xl object-cover shadow-sm border border-goldSoft-400/40"
+          />
           <div>
             <h3 class="font-bold text-sm text-slate-800">Tampilkan di Menu HP</h3>
             <p class="text-[11px] text-slate-500">Buka layaknya aplikasi native di layar utama</p>
@@ -612,7 +585,6 @@
         </button>
       </div>
 
-      <!-- Native Prompt Button (if supported by browser) -->
       <div id="nativeInstallWrap" class="hidden mb-3">
         <button id="btnNativeInstall" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md">
           <i class="ph-bold ph-download-simple text-base"></i>
@@ -786,6 +758,7 @@
   <!-- ========================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
@@ -799,8 +772,17 @@
       collection
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    // Global App State
     const ROOM_ID = "aden-olaa-wedding";
+    const PROJECT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyASmHPJf97fh784FSZw3JWN-1yBVQUSV74",
+      authDomain: "weplanner-63948.firebaseapp.com",
+      projectId: "weplanner-63948",
+      storageBucket: "weplanner-63948.firebasestorage.app",
+      messagingSenderId: "494686986646",
+      appId: "1:494686986646:web:c370167917401c300a7db7",
+      measurementId: "G-X2RED2PEM0"
+    };
+
     let db = null;
     let auth = null;
     let currentUser = null;
@@ -821,7 +803,6 @@
     let currentChecklistFilter = "all";
     let deferredInstallPrompt = null;
 
-    // Default Initial Checklist Items (Seeded automatically on first open)
     const DEFAULT_CHECKLIST = [
       { name: "Mahar / Mas Kawin", category: "Utama & Akad", cost: 5000000, checked: false, checkedBy: "" },
       { name: "Cincin Nikah (Sepasang)", category: "Utama & Akad", cost: 6500000, checked: false, checkedBy: "" },
@@ -898,21 +879,18 @@
     // FIRESTORE INITIALIZATION & REAL-TIME LISTENERS
     // =========================================================
     async function initCloudSync() {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
-      const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
-
-      if (!firebaseConfig) {
-        updateSyncBadge(false);
-        seedFallbackDemo();
-        return;
-      }
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
+      const firebaseConfig =
+        typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : PROJECT_FIREBASE_CONFIG;
 
       try {
         const app = initializeApp(firebaseConfig);
+        if (typeof window !== "undefined" && window.location.protocol !== "file:") {
+          try { getAnalytics(app); } catch (_) {}
+        }
         auth = getAuth(app);
         db = getFirestore(app);
 
-        // RULE 3: Auth before queries
         if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
           const cred = await signInWithCustomToken(auth, __initial_auth_token);
           currentUser = cred.user;
@@ -925,13 +903,11 @@
         isCloudReady = true;
         updateSyncBadge(true);
 
-        // RULE 1: Strict public shared path for Aden & Olaa room
         const settingsDocRef = doc(db, "artifacts", appId, "public", "data", "wedding_rooms", ROOM_ID);
         const savingsColRef = collection(db, "artifacts", appId, "public", "data", "wedding_savings");
         const checklistColRef = collection(db, "artifacts", appId, "public", "data", "wedding_checklist");
         const vendorsColRef = collection(db, "artifacts", appId, "public", "data", "wedding_vendors");
 
-        // Ensure room settings & initial checklist exist
         const roomSnap = await getDoc(settingsDocRef);
         if (!roomSnap.exists()) {
           await setDoc(settingsDocRef, {
@@ -951,7 +927,6 @@
           }
         }
 
-        // Listen to Room Settings (Real-time)
         onSnapshot(settingsDocRef, (snap) => {
           if (snap.exists()) {
             const data = snap.data();
@@ -961,9 +936,11 @@
             appState.timelineDone = data.timelineDone || {};
             renderAll();
           }
-        }, (err) => console.error("Settings sync error:", err));
+        }, (err) => {
+          console.error("Settings sync error:", err);
+          updateSyncBadge(false);
+        });
 
-        // Listen to Savings Entries (RULE 2: Simple collection query, sort in memory)
         onSnapshot(savingsColRef, (snapshot) => {
           const items = [];
           snapshot.forEach((docSnap) => {
@@ -972,7 +949,6 @@
               items.push({ id: docSnap.id, ...d });
             }
           });
-          // Sort chronologically ascending so cumulative balance flows naturally
           items.sort((a, b) => {
             if (a.date !== b.date) return a.date.localeCompare(b.date);
             return (a.createdAt || 0) - (b.createdAt || 0);
@@ -981,7 +957,6 @@
           renderAll();
         }, (err) => console.error("Savings sync error:", err));
 
-        // Listen to Checklist Items
         onSnapshot(checklistColRef, (snapshot) => {
           const items = [];
           snapshot.forEach((docSnap) => {
@@ -995,7 +970,6 @@
           renderAll();
         }, (err) => console.error("Checklist sync error:", err));
 
-        // Listen to Vendors
         onSnapshot(vendorsColRef, (snapshot) => {
           const items = [];
           snapshot.forEach((docSnap) => {
@@ -1036,7 +1010,7 @@
     // CRUD OPERATIONS (CLOUD SYNCED)
     // =========================================================
     async function addSavingEntry(saver, amount, date, note) {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       const payload = {
         roomId: ROOM_ID,
         saver,
@@ -1057,7 +1031,7 @@
     }
 
     async function deleteSavingEntry(id) {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       if (isCloudReady && currentUser) {
         const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_savings", id);
         await deleteDoc(docRef);
@@ -1069,7 +1043,7 @@
     }
 
     async function toggleChecklistItem(id, currentChecked) {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       const newVal = !currentChecked;
       if (isCloudReady && currentUser) {
         const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_checklist", id);
@@ -1086,7 +1060,7 @@
     }
 
     async function addChecklistItem(name, category, cost) {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       const payload = {
         roomId: ROOM_ID,
         name,
@@ -1107,7 +1081,7 @@
     }
 
     async function deleteChecklistItem(id) {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       if (isCloudReady && currentUser) {
         const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_checklist", id);
         await deleteDoc(docRef);
@@ -1119,7 +1093,7 @@
     }
 
     async function updateRoomSettings(partialData) {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       Object.assign(appState.settings, partialData);
       if (isCloudReady && currentUser) {
         const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_rooms", ROOM_ID);
@@ -1131,7 +1105,7 @@
     }
 
     async function toggleTimelineStep(stepId) {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       const updated = { ...appState.timelineDone, [stepId]: !appState.timelineDone[stepId] };
       appState.timelineDone = updated;
       if (isCloudReady && currentUser) {
@@ -1143,7 +1117,7 @@
     }
 
     async function addVendor(name, role, status, contact) {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       const payload = {
         roomId: ROOM_ID,
         name,
@@ -1165,7 +1139,7 @@
     async function cycleVendorStatus(id, currentStatus) {
       const order = ["Survei", "Sudah DP", "Lunas"];
       const nextStatus = order[(order.indexOf(currentStatus) + 1) % order.length];
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       if (isCloudReady && currentUser) {
         const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_vendors", id);
         await updateDoc(docRef, { status: nextStatus });
@@ -1178,7 +1152,7 @@
     }
 
     async function deleteVendor(id) {
-      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
       if (isCloudReady && currentUser) {
         const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_vendors", id);
         await deleteDoc(docRef);
@@ -1199,7 +1173,6 @@
     }
 
     function renderDashboardAndSavings() {
-      // Calculate Totals
       let totalAden = 0;
       let countAden = 0;
       let totalOlaa = 0;
@@ -1261,13 +1234,11 @@
       const target = appState.settings.targetSavings || 50000000;
       const pct = Math.min(100, Math.round((grandTotal / target) * 100));
 
-      // Update Table Footer & Count
       document.getElementById("tableEntryCount").textContent = `${appState.savings.length} Setoran`;
       document.getElementById("tableTotalAden").textContent = formatRupiah(totalAden);
       document.getElementById("tableTotalOlaa").textContent = formatRupiah(totalOlaa);
       document.getElementById("tableGrandTotal").textContent = formatRupiah(grandTotal);
 
-      // Update Dashboard Hero & Savings Card
       document.getElementById("displayWeddingDate").textContent = formatDateIndo(appState.settings.weddingDate);
       document.getElementById("displayVenueNote").textContent = appState.settings.venueNote;
       document.getElementById("dashTotalSavings").textContent = formatRupiah(grandTotal);
@@ -1280,7 +1251,6 @@
         ? `<i class="ph-fill ph-sparkle text-goldSoft-600"></i> <span>Kurang <strong>${formatRupiah(remaining)}</strong> lagi untuk mencapai target!</span>`
         : `<i class="ph-fill ph-confetti text-emerald-600"></i> <span class="text-emerald-700 font-semibold">Alhamdulillah! Target tabungan nikah sudah tercapai!</span>`;
 
-      // Update Aden vs Olaa Breakdown
       const adenShare = grandTotal > 0 ? Math.round((totalAden / grandTotal) * 100) : 0;
       const olaaShare = grandTotal > 0 ? 100 - adenShare : 0;
 
@@ -1311,7 +1281,6 @@
         if (item.checked) totalPaidCost += c;
       });
 
-      // Update Dashboard & Checklist Progress Bars
       document.getElementById("dashChecklistSummary").textContent = `${checkedItems} dari ${totalItems} item sudah siap`;
       document.getElementById("dashChecklistBar").style.width = `${pct}%`;
       document.getElementById("dashChecklistPercent").textContent = `${pct}%`;
@@ -1322,14 +1291,11 @@
       document.getElementById("checklistEstTotal").textContent = formatRupiah(totalEstCost);
       document.getElementById("checklistPaidTotal").textContent = formatRupiah(totalPaidCost);
 
-      // Badge on bottom nav if items pending
       const navBadge = document.getElementById("navChecklistBadge");
       if (totalItems > checkedItems) navBadge.classList.remove("hidden");
       else navBadge.classList.add("hidden");
 
-      // Group by Category
       const categories = ["Utama & Akad", "Seserahan & Pakaian", "Acara & Dokumentasi"];
-      // Include any custom categories if present
       appState.checklist.forEach((item) => {
         if (!categories.includes(item.category)) categories.push(item.category);
       });
@@ -1360,7 +1326,7 @@
             </h3>
             <span class="text-[11px] font-semibold text-sage-700 bg-sage-50 px-2 py-0.5 rounded-full">${catDone}/${catItems.length} Siap</span>
           </div>
-          <div class="space-y-2" id="cat-list-${cat.replace(/\s+/g, '')}"></div>
+          <div class="space-y-2"></div>
         `;
 
         const listEl = section.querySelector("div.space-y-2");
@@ -1387,7 +1353,7 @@
                 </div>
                 <div class="flex items-center gap-2 mt-0.5">
                   <span class="text-[10px] text-slate-500">Est: ${formatRupiah(item.cost)}</span>
-                  ${item.checked ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-700">Siap ✓</span>` : ""}
+                  ${item.checked ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Siap ✓</span>` : ""}
                 </div>
               </div>
             </div>
@@ -1403,7 +1369,6 @@
     }
 
     function renderPlanner() {
-      // 1. Budgeting & Simulation
       const grandTotal = appState.savings.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
       const totalEstBudget = appState.checklist.reduce((sum, i) => sum + (Number(i.cost) || 0), 0);
       const remainingItemsCost = appState.checklist
@@ -1425,7 +1390,6 @@
         diffBadge.className = "font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700";
       }
 
-      // Monthly savings recommendation until wedding date
       const targetDate = new Date(appState.settings.weddingDate + "T00:00:00");
       const now = new Date();
       const monthsLeft = Math.max(1, Math.round((targetDate - now) / (1000 * 60 * 60 * 24 * 30)));
@@ -1440,7 +1404,6 @@
         adviceText.innerHTML = `Luar biasa! Dana tabungan saat ini sudah mencukupi seluruh estimasi kebutuhan perlengkapan &amp; acara.`;
       }
 
-      // 2. Vendors List
       const vendorContainer = document.getElementById("vendorListContainer");
       vendorContainer.innerHTML = "";
       if (appState.vendors.length === 0) {
@@ -1481,7 +1444,6 @@
         });
       }
 
-      // 3. Timeline Steps
       const timelineContainer = document.getElementById("timelineContainer");
       timelineContainer.innerHTML = "";
       TIMELINE_STEPS.forEach((step) => {
@@ -1638,7 +1600,6 @@
       showToast("Link aplikasi berhasil disalin!");
     };
 
-    // Expose inline action hooks
     window._toggleCheck = toggleChecklistItem;
     window._deleteCheck = deleteChecklistItem;
     window._cycleVendor = cycleVendorStatus;
@@ -1648,16 +1609,13 @@
     // FORM SUBMISSIONS & PWA INSTALL HANDLER
     // =========================================================
     document.addEventListener("DOMContentLoaded", () => {
-      // Set today's date as default on savings input
       const todayIso = new Date().toISOString().split("T")[0];
       document.getElementById("inputDate").value = todayIso;
 
-      // Live Rupiah formatting on numeric fields
       formatInputLive(document.getElementById("inputAmount"));
       formatInputLive(document.getElementById("inputTargetAmount"));
       formatInputLive(document.getElementById("inputItemCost"));
 
-      // Savings Form Submit
       document.getElementById("savingsForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const saver = document.querySelector('input[name="saver"]:checked').value;
@@ -1675,7 +1633,6 @@
         document.getElementById("inputNote").value = "";
       });
 
-      // Target Form Submit
       document.getElementById("targetForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const newTarget = parseRupiahInput(document.getElementById("inputTargetAmount").value);
@@ -1685,7 +1642,6 @@
         }
       });
 
-      // Date Form Submit
       document.getElementById("dateForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const newDate = document.getElementById("inputWeddingDate").value;
@@ -1699,7 +1655,6 @@
         }
       });
 
-      // Add Checklist Item Form Submit
       document.getElementById("addItemForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("inputItemName").value.trim();
@@ -1711,7 +1666,6 @@
         }
       });
 
-      // Vendor Form Submit
       document.getElementById("vendorForm").addEventListener("submit", async (e) => {
         e.preventDefault();
         const name = document.getElementById("inputVendorName").value.trim();
@@ -1724,7 +1678,7 @@
         }
       });
 
-      // Dynamic PWA Manifest Injection for Android Chrome Installability
+      const logoUrl = new URL("logo.png", window.location.href).href;
       const manifestObj = {
         name: "Aden & Olaa — Wedding Planner & Tabungan",
         short_name: "Aden & Olaa",
@@ -1734,9 +1688,9 @@
         theme_color: "#5F7A61",
         icons: [
           {
-            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%235F7A61'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='160' font-weight='bold' fill='%23FAF7F2'%3EA%26amp;O%3C/text%3E%3C/svg%3E",
+            src: logoUrl,
             sizes: "512x512",
-            type: "image/svg+xml"
+            type: "image/png"
           }
         ]
       };
@@ -1746,7 +1700,6 @@
       manifestLink.href = URL.createObjectURL(manifestBlob);
       document.head.appendChild(manifestLink);
 
-      // Capture native install prompt if available
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredInstallPrompt = e;
@@ -1764,63 +1717,9 @@
         deferredInstallPrompt = null;
       });
 
-      // Start countdown & real-time cloud sync
       startCountdownLoop();
       initCloudSync();
     });
   </script>
-  <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
-  import {
-    getFirestore,
-    doc,
-    setDoc,
-    onSnapshot
-  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyASmHPJf97fh784FSZw3JWN-1yBVQUSV74",
-    authDomain: "weplanner-63948.firebaseapp.com",
-    projectId: "weplanner-63948",
-    storageBucket: "weplanner-63948.firebasestorage.app",
-    messagingSenderId: "494686986646",
-    appId: "1:494686986646:web:c370167917401c300a7db7",
-    measurementId: "G-X2RED2PEM0"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-  const db = getFirestore(app);
-
-  // Dokumen bersama untuk Aden & Olaa
-  const plannerRef = doc(db, "weddingPlanners", "aden-olaa");
-
-  // 1. Fungsi simpan data ke Firestore (panggil setiap ada input tabungan / ceklis / target)
-  async function saveToCloud(appState) {
-    try {
-      await setDoc(
-        plannerRef,
-        {
-          ...appState,
-          updatedAt: Date.now()
-        },
-        { merge: true }
-      );
-    } catch (err) {
-      console.error("Gagal menyimpan ke cloud:", err);
-    }
-  }
-
-  // 2. Listener real-time: otomatis jalan di kedua HP saat ada perubahan data
-  onSnapshot(plannerRef, (snapshot) => {
-    if (snapshot.exists()) {
-      const cloudData = snapshot.data();
-      // Hubungkan ke fungsi render UI kamu, contoh:
-      // applyCloudData(cloudData);
-      console.log("Data tersinkronisasi:", cloudData);
-    }
-  });
-</script>
 </body>
 </html>
