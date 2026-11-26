@@ -1769,5 +1769,58 @@
       initCloudSync();
     });
   </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    onSnapshot
+  } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyASmHPJf97fh784FSZw3JWN-1yBVQUSV74",
+    authDomain: "weplanner-63948.firebaseapp.com",
+    projectId: "weplanner-63948",
+    storageBucket: "weplanner-63948.firebasestorage.app",
+    messagingSenderId: "494686986646",
+    appId: "1:494686986646:web:c370167917401c300a7db7",
+    measurementId: "G-X2RED2PEM0"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+  const db = getFirestore(app);
+
+  // Dokumen bersama untuk Aden & Olaa
+  const plannerRef = doc(db, "weddingPlanners", "aden-olaa");
+
+  // 1. Fungsi simpan data ke Firestore (panggil setiap ada input tabungan / ceklis / target)
+  async function saveToCloud(appState) {
+    try {
+      await setDoc(
+        plannerRef,
+        {
+          ...appState,
+          updatedAt: Date.now()
+        },
+        { merge: true }
+      );
+    } catch (err) {
+      console.error("Gagal menyimpan ke cloud:", err);
+    }
+  }
+
+  // 2. Listener real-time: otomatis jalan di kedua HP saat ada perubahan data
+  onSnapshot(plannerRef, (snapshot) => {
+    if (snapshot.exists()) {
+      const cloudData = snapshot.data();
+      // Hubungkan ke fungsi render UI kamu, contoh:
+      // applyCloudData(cloudData);
+      console.log("Data tersinkronisasi:", cloudData);
+    }
+  });
+</script>
 </body>
 </html>
