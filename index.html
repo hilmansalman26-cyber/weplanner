@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Aden & Olaa — Wedding Planner & Tabungan Nikah</title>
+  
+  <!-- PWA & Mobile App Meta Tags -->
+  <meta name="theme-color" content="#5F7A61" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aden & Olaa" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  
+  <!-- Ikon untuk tab browser & Android -->
+<link rel="icon" type="image/png" href="logo.png" />
+
+<!-- Ikon khusus saat di-Add to Home Screen di iPhone/iPad -->
+<link rel="apple-touch-icon" href="logo.png" />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            sage: {
+              50: '#F2F6F2',
+              100: '#E2EBE3',
+              200: '#C5D7C7',
+              500: '#6B8E6E',
+              600: '#5F7A61',
+              700: '#49614B',
+              800: '#354837',
+            },
+            roseDust: {
+              50: '#FDF6F6',
+              100: '#F9E8E8',
+              200: '#F1D0D0',
+              500: '#C87D80',
+              600: '#B56568',
+            },
+            goldSoft: {
+              100: '#FBF5E6',
+              400: '#D4AF37',
+              600: '#B59020',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #2D372E;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5D7C7;
+      border-radius: 9999px;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    .safe-bottom {
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.25rem);
+    }
+    .nav-safe-bottom {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-tab {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    .strike-item {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .strike-item::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 52%;
+      width: 0%;
+      height: 1.5px;
+      background-color: #5F7A61;
+      transition: width 0.3s ease;
+    }
+    .strike-item.checked::after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-sage-200 selection:text-sage-800">
+
+  <!-- Main Mobile-First App Container -->
+  <div class="max-w-lg mx-auto min-h-screen relative bg-cream shadow-xl shadow-sage-800/5 flex flex-col">
+
+    <!-- Top Romantic Header -->
+    <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-sage-200/60 px-4 pt-3 pb-2.5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <!-- LOGO BARU DI SINI -->
+          <img 
+            src="logo.png" 
+            alt="Logo Aden & Olaa" 
+            class="w-10 h-10 rounded-2xl object-cover shadow-sm border border-goldSoft-400/40"
+          />
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-editorial font-bold text-xl leading-none text-sage-800">Aden &amp; Olaa</h1>
+              <span id="syncStatusDot" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sage-100 text-sage-700" title="Status Sinkronisasi Cloud">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync
+              </span>
+            </div>
+            <p class="text-[11px] text-sage-600 font-medium mt-0.5">Wedding Journey &amp; Tabungan Bersama</p>
+          </div>
+        </div>
+
+        <!-- Add to Home Screen & Room Info Button -->
+        <div class="flex items-center gap-1.5">
+          <button onclick="openPwaModal()" class="flex items-center gap-1 bg-goldSoft-100 hover:bg-amber-100 text-amber-900 border border-goldSoft-400/40 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition active:scale-95 shadow-xs">
+            <i class="ph-bold ph-device-mobile text-sm text-goldSoft-600"></i>
+            <span>Pasang HP</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Viewport -->
+    <main class="flex-1 px-4 pt-4 safe-bottom overflow-x-hidden">
+
+      <!-- ========================================================= -->
+      <!-- TAB 1: DASHBOARD / RINGKASAN (HOME)                       -->
+      <!-- ========================================================= -->
+      <section id="tab-home" class="space-y-4 animate-tab">
+        
+        <!-- Wedding Countdown Hero Card -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sage-700 via-sage-600 to-sage-800 text-white p-5 shadow-lg shadow-sage-700/20">
+          <!-- Decorative floral/ring SVG overlay -->
+          <svg class="absolute -right-6 -bottom-6 w-36 h-36 text-white/10 pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <circle cx="42" cy="55" r="24" stroke="currentColor" stroke-width="5"/>
+            <circle cx="62" cy="45" r="24" stroke="currentColor" stroke-width="5"/>
+          </svg>
+
+          <div class="flex items-start justify-between relative z-10">
+            <div>
+              <span class="inline-block text-[11px] uppercase tracking-wider font-semibold text-sage-100 bg-white/15 px-2.5 py-0.5 rounded-full mb-1.5">
+                Menuju Hari Bahagia
+              </span>
+              <h2 id="displayWeddingDate" class="font-editorial text-2xl font-bold text-white">Sabtu, 12 Desember 2026</h2>
+              <p id="displayVenueNote" class="text-xs text-sage-100/90 mt-0.5">Akad &amp; Resepsi Pernikahan</p>
+            </div>
+            <button onclick="openDateModal()" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 text-white transition active:scale-95" aria-label="Edit Tanggal Nikah">
+              <i class="ph-bold ph-pencil-simple text-base"></i>
+            </button>
+          </div>
+
+          <!-- Countdown Boxes -->
+          <div class="grid grid-cols-4 gap-2 mt-4 relative z-10">
+            <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-2 text-center border border-white/10">
+              <div id="cd-days" class="text-xl font-bold leading-tight">0</div>
+              <div class="text-[10px] text-sage-100 uppercase tracking-wide">Hari</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-2 text-center border border-white/10">
+              <div id="cd-hours" class="text-xl font-bold leading-tight">0</div>
+              <div class="text-[10px] text-sage-100 uppercase tracking-wide">Jam</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-2 text-center border border-white/10">
+              <div id="cd-mins" class="text-xl font-bold leading-tight">0</div>
+              <div class="text-[10px] text-sage-100 uppercase tracking-wide">Menit</div>
+            </div>
+            <div class="bg-white/15 backdrop-blur-xs rounded-2xl p-2 text-center border border-white/10">
+              <div id="cd-secs" class="text-xl font-bold leading-tight">0</div>
+              <div class="text-[10px] text-sage-100 uppercase tracking-wide">Detik</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Total Joint Savings Card -->
+        <div class="glass-card rounded-3xl p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-sage-600 flex items-center gap-1.5">
+              <i class="ph-fill ph-piggy-bank text-base text-sage-600"></i> Total Tabungan Bersama
+            </span>
+            <button onclick="openTargetModal()" class="text-[11px] font-semibold text-sage-700 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+              <i class="ph-bold ph-target"></i> Ubah Target
+            </button>
+          </div>
+
+          <div id="dashTotalSavings" class="text-3xl font-bold text-sage-800 tracking-tight mt-1">Rp 0</div>
+          <div class="flex items-center justify-between text-xs text-slate-500 mt-1">
+            <span>Target: <strong id="dashTargetSavings" class="text-slate-700">Rp 50.000.000</strong></span>
+            <span id="dashSavingsPercent" class="font-bold text-sage-700 bg-sage-100 px-2 py-0.5 rounded-full">0%</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-3.5 bg-sage-100 rounded-full overflow-hidden mt-3 p-0.5 border border-sage-200/70">
+            <div id="dashSavingsBar" class="h-full bg-gradient-to-r from-sage-500 via-sage-600 to-goldSoft-400 rounded-full transition-all duration-700" style="width: 0%"></div>
+          </div>
+
+          <p id="dashRemainingText" class="text-[11px] text-slate-500 mt-2.5 flex items-center gap-1">
+            <i class="ph-fill ph-sparkle text-goldSoft-600"></i>
+            <span>Semangat menabung berdua menuju halal!</span>
+          </p>
+        </div>
+
+        <!-- Breakdown Aden vs Olaa -->
+        <div class="grid grid-cols-2 gap-3">
+          <!-- Aden Card -->
+          <div class="bg-white rounded-3xl p-4 border border-sage-200/70 shadow-xs">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-8 h-8 rounded-full bg-sage-100 text-sage-700 flex items-center justify-center font-bold text-xs">
+                AD
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-800">Aden</div>
+                <div id="dashAdenCount" class="text-[10px] text-slate-400">0x setor</div>
+              </div>
+            </div>
+            <div id="dashAdenTotal" class="text-base font-bold text-sage-700 truncate">Rp 0</div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+              <div id="dashAdenShareBar" class="h-full bg-sage-600 rounded-full transition-all duration-500" style="width: 50%"></div>
+            </div>
+            <div id="dashAdenShareText" class="text-[10px] text-slate-500 mt-1">0% dari total</div>
+          </div>
+
+          <!-- Olaa Card -->
+          <div class="bg-white rounded-3xl p-4 border border-roseDust-200/80 shadow-xs">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-8 h-8 rounded-full bg-roseDust-100 text-roseDust-600 flex items-center justify-center font-bold text-xs">
+                OL
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-800">Olaa</div>
+                <div id="dashOlaaCount" class="text-[10px] text-slate-400">0x setor</div>
+              </div>
+            </div>
+            <div id="dashOlaaTotal" class="text-base font-bold text-roseDust-600 truncate">Rp 0</div>
+            <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+              <div id="dashOlaaShareBar" class="h-full bg-roseDust-500 rounded-full transition-all duration-500" style="width: 50%"></div>
+            </div>
+            <div id="dashOlaaShareText" class="text-[10px] text-slate-500 mt-1">0% dari total</div>
+          </div>
+        </div>
+
+        <!-- Checklist Readiness Summary Card -->
+        <div onclick="switchTab('checklist')" class="cursor-pointer bg-white hover:bg-sage-50/60 transition rounded-3xl p-4 border border-sage-200/70 shadow-xs flex items-center justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-roseDust-50 border border-roseDust-200 text-roseDust-600 flex items-center justify-center text-2xl">
+              <i class="ph-duotone ph-gift"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-bold text-slate-800">Kesiapan Perlengkapan &amp; Mahar</h3>
+              <p id="dashChecklistSummary" class="text-xs text-slate-500 mt-0.5">0 dari 0 item sudah siap</p>
+              <div class="w-36 h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+                <div id="dashChecklistBar" class="h-full bg-roseDust-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 text-sage-600 font-bold text-sm">
+            <span id="dashChecklistPercent">0%</span>
+            <i class="ph-bold ph-caret-right"></i>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button onclick="switchTab('savings'); setTimeout(() => document.getElementById('inputAmount').focus(), 200)" class="flex items-center justify-center gap-2 bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs py-3.5 px-4 rounded-2xl shadow-sm transition active:scale-95">
+            <i class="ph-bold ph-plus-circle text-base"></i>
+            <span>Catat Tabungan</span>
+          </button>
+          <button onclick="switchTab('planner')" class="flex items-center justify-center gap-2 bg-white hover:bg-sage-50 text-sage-800 border border-sage-200 font-semibold text-xs py-3.5 px-4 rounded-2xl shadow-xs transition active:scale-95">
+            <i class="ph-bold ph-calculator text-base text-goldSoft-600"></i>
+            <span>Simulasi Anggaran</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 2: TABUNGAN (TABEL NO | ADEN | OLAA | JUMLAH)         -->
+      <!-- ========================================================= -->
+      <section id="tab-savings" class="hidden space-y-4 animate-tab">
+        
+        <!-- Quick Input Form Card -->
+        <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-editorial text-xl font-bold text-sage-800 flex items-center gap-2">
+              <i class="ph-duotone ph-coins text-goldSoft-600 text-2xl"></i>
+              <span>Input Tabungan Baru</span>
+            </h2>
+            <span class="text-[10px] font-semibold text-sage-600 bg-sage-50 px-2 py-1 rounded-lg border border-sage-200/60">Auto-Sync</span>
+          </div>
+
+          <form id="savingsForm" class="space-y-3">
+            <!-- Selector Aden / Olaa -->
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Siapa yang menabung?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="saver" value="Aden" class="peer sr-only" checked />
+                  <div class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl border-2 border-slate-200 peer-checked:border-sage-600 peer-checked:bg-sage-50 text-slate-600 peer-checked:text-sage-800 font-bold text-xs transition">
+                    <span class="w-5 h-5 rounded-full bg-sage-600 text-white text-[10px] flex items-center justify-center">A</span>
+                    <span>Aden</span>
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="saver" value="Olaa" class="peer sr-only" />
+                  <div class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl border-2 border-slate-200 peer-checked:border-roseDust-500 peer-checked:bg-roseDust-50 text-slate-600 peer-checked:text-roseDust-600 font-bold text-xs transition">
+                    <span class="w-5 h-5 rounded-full bg-roseDust-500 text-white text-[10px] flex items-center justify-center">O</span>
+                    <span>Olaa</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Nominal & Tanggal -->
+            <div class="grid grid-cols-12 gap-2">
+              <div class="col-span-7">
+                <label for="inputAmount" class="block text-[11px] font-semibold text-slate-600 mb-1">Jumlah (Rp)</label>
+                <div class="relative">
+                  <span class="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">Rp</span>
+                  <input type="text" id="inputAmount" inputmode="numeric" placeholder="500.000" required
+                    class="w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 focus:ring-2 focus:ring-sage-600/20 outline-none text-sm font-bold text-slate-800 transition" />
+                </div>
+              </div>
+              <div class="col-span-5">
+                <label for="inputDate" class="block text-[11px] font-semibold text-slate-600 mb-1">Tanggal</label>
+                <input type="date" id="inputDate" required
+                  class="w-full px-2.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 focus:ring-2 focus:ring-sage-600/20 outline-none text-xs font-medium text-slate-700 transition" />
+              </div>
+            </div>
+
+            <!-- Quick Nominal Chips -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              <button type="button" onclick="setQuickAmount(100000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+100rb</button>
+              <button type="button" onclick="setQuickAmount(250000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+250rb</button>
+              <button type="button" onclick="setQuickAmount(500000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+500rb</button>
+              <button type="button" onclick="setQuickAmount(1000000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+1 Juta</button>
+              <button type="button" onclick="setQuickAmount(2000000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+2 Juta</button>
+            </div>
+
+            <!-- Note -->
+            <div>
+              <label for="inputNote" class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Singkat (Opsional)</label>
+              <input type="text" id="inputNote" placeholder="Contoh: Tabungan gajian bulan ini"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sage-600 focus:ring-2 focus:ring-sage-600/20 outline-none text-xs text-slate-700 transition" />
+            </div>
+
+            <button type="submit" id="btnSubmitSavings" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sage-600 to-sage-700 hover:from-sage-700 hover:to-sage-800 text-white font-bold text-xs shadow-md shadow-sage-600/20 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+              <i class="ph-bold ph-check-circle text-base"></i>
+              <span>Simpan ke Tabungan Bersama</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Savings Table Card (No | Aden | Olaa | Jumlah) -->
+        <div class="bg-white rounded-3xl border border-sage-200/80 shadow-sm overflow-hidden">
+          <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between bg-sage-50/50">
+            <div>
+              <h3 class="font-bold text-sm text-sage-800">Tabel Riwayat Tabungan</h3>
+              <p class="text-[11px] text-slate-500">Klik baris untuk lihat detail / hapus jika salah</p>
+            </div>
+            <span id="tableEntryCount" class="text-xs font-bold bg-white text-sage-700 px-2.5 py-1 rounded-full border border-sage-200">0 Data</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-sage-700 text-white text-[11px] uppercase tracking-wider">
+                  <th class="py-2.5 px-2.5 text-center w-10 font-semibold">No</th>
+                  <th class="py-2.5 px-2.5 font-semibold text-sage-100">Aden</th>
+                  <th class="py-2.5 px-2.5 font-semibold text-roseDust-100">Olaa</th>
+                  <th class="py-2.5 px-3 text-right font-semibold text-amber-200">Jumlah (Saldo)</th>
+                </tr>
+              </thead>
+              <tbody id="savingsTableBody" class="divide-y divide-slate-100 text-xs">
+                <!-- Rows dynamically rendered here -->
+              </tbody>
+              <tfoot class="bg-sage-50 border-t-2 border-sage-300 font-bold text-xs">
+                <tr>
+                  <td class="py-3 px-2.5 text-center text-sage-800">∑</td>
+                  <td id="tableTotalAden" class="py-3 px-2.5 text-sage-700">Rp 0</td>
+                  <td id="tableTotalOlaa" class="py-3 px-2.5 text-roseDust-600">Rp 0</td>
+                  <td id="tableGrandTotal" class="py-3 px-3 text-right text-sage-900 text-sm">Rp 0</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 3: PERLENGKAPAN & SESERAHAN (CEKLIS INTERAKTIF)       -->
+      <!-- ========================================================= -->
+      <section id="tab-checklist" class="hidden space-y-4 animate-tab">
+        
+        <!-- Checklist Header & Progress -->
+        <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h2 class="font-editorial text-xl font-bold text-sage-800">Perlengkapan &amp; Seserahan</h2>
+              <p class="text-[11px] text-slate-500">Klik ceklis pada barang yang sudah siap / terbeli</p>
+            </div>
+            <button onclick="openAddItemModal()" class="flex items-center gap-1 bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-xs transition active:scale-95">
+              <i class="ph-bold ph-plus"></i>
+              <span>Tambah Item</span>
+            </button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="mt-3 bg-sage-50 p-3 rounded-2xl border border-sage-100">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span id="checklistProgressLabel" class="font-semibold text-sage-800">0 dari 0 perlengkapan siap</span>
+              <span id="checklistProgressPct" class="font-bold text-sage-700">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-sage-200/60">
+              <div id="checklistMainBar" class="h-full bg-gradient-to-r from-roseDust-500 to-sage-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-500 mt-2">
+              <span>Est. Total Biaya: <strong id="checklistEstTotal" class="text-slate-700">Rp 0</strong></span>
+              <span>Sudah Terbeli: <strong id="checklistPaidTotal" class="text-sage-700">Rp 0</strong></span>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-1.5 mt-3 overflow-x-auto pb-1">
+            <button onclick="setChecklistFilter('all')" id="filter-all" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-sage-700 text-white transition">Semua</button>
+            <button onclick="setChecklistFilter('pending')" id="filter-pending" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 transition">Belum Siap</button>
+            <button onclick="setChecklistFilter('done')" id="filter-done" class="filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 transition">Sudah Ceklis ✓</button>
+          </div>
+        </div>
+
+        <!-- Categorized Checklist Container -->
+        <div id="checklistContainer" class="space-y-4">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- TAB 4: REKOMENDASI (BUDGETING, TIMELINE & VENDOR)         -->
+      <!-- ========================================================= -->
+      <section id="tab-planner" class="hidden space-y-4 animate-tab">
+        
+        <!-- 1. Simulasi Kecukupan Dana (Budgeting vs Savings) -->
+        <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-xl bg-goldSoft-100 text-goldSoft-600 flex items-center justify-center text-lg">
+              <i class="ph-duotone ph-scales"></i>
+            </div>
+            <div>
+              <h2 class="font-editorial text-xl font-bold text-sage-800 leading-none">Analisis &amp; Simulasi Dana</h2>
+              <p class="text-[11px] text-slate-500 mt-0.5">Perbandingan tabungan saat ini vs estimasi kebutuhan</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 bg-cream rounded-2xl p-3.5 border border-sage-200/60 text-xs">
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600">Total Tabungan Aden &amp; Olaa</span>
+              <span id="simCurrentSavings" class="font-bold text-sage-700">Rp 0</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600">Total Estimasi Perlengkapan &amp; Acara</span>
+              <span id="simEstBudget" class="font-bold text-slate-800">Rp 0</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-slate-600">Kebutuhan Item Belum Terbeli</span>
+              <span id="simRemainingItemsCost" class="font-semibold text-roseDust-600">Rp 0</span>
+            </div>
+            <div class="border-t border-sage-200 pt-2.5 flex justify-between items-center">
+              <span class="font-bold text-slate-800">Status Selisih Dana</span>
+              <span id="simDiffBadge" class="font-bold px-2.5 py-1 rounded-lg bg-sage-100 text-sage-800">Rp 0</span>
+            </div>
+          </div>
+
+          <div id="simAdviceBox" class="mt-3 p-3 rounded-2xl bg-sage-50 border border-sage-200/70 text-[11px] text-sage-800 flex items-start gap-2">
+            <i class="ph-fill ph-lightbulb text-base text-goldSoft-600 shrink-0 mt-0.5"></i>
+            <span id="simAdviceText">Menghitung rekomendasi tabungan bulanan kalian...</span>
+          </div>
+        </div>
+
+        <!-- 2. Catatan & Kontak Vendor Nikah -->
+        <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-roseDust-100 text-roseDust-600 flex items-center justify-center text-lg">
+                <i class="ph-duotone ph-storefront"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-slate-800">Daftar &amp; Kontak Vendor</h3>
+                <p class="text-[11px] text-slate-500">Simpan info WO, MUA, Katering &amp; status DP</p>
+              </div>
+            </div>
+            <button onclick="openVendorModal()" class="text-xs font-semibold bg-roseDust-500 hover:bg-roseDust-600 text-white px-3 py-1.5 rounded-xl transition active:scale-95 flex items-center gap-1">
+              <i class="ph-bold ph-plus"></i> Vendor
+            </button>
+          </div>
+
+          <div id="vendorListContainer" class="space-y-2.5">
+            <!-- Vendors rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- 3. Timeline Persiapan Nikah (H-12 Bulan s/d Hari-H) -->
+        <div class="bg-white rounded-3xl p-4 border border-sage-200/80 shadow-sm">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-8 h-8 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center text-lg">
+              <i class="ph-duotone ph-calendar-heart"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-sm text-slate-800">Timeline Persiapan Nikah</h3>
+              <p class="text-[11px] text-slate-500">Panduan langkah demi langkah menuju hari H</p>
+            </div>
+          </div>
+
+          <div id="timelineContainer" class="space-y-2.5">
+            <!-- Timeline steps rendered dynamically -->
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Native Mobile App Style) -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 max-w-lg mx-auto bg-white/95 backdrop-blur-md border-t border-sage-200/80 nav-safe-bottom shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+      <div class="grid grid-cols-4 h-16">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center justify-center gap-1 text-sage-700 transition">
+          <i class="ph-fill ph-house-line text-xl"></i>
+          <span class="text-[10px] font-bold">Ringkasan</span>
+        </button>
+        <button onclick="switchTab('savings')" id="nav-savings" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-sage-600 transition">
+          <i class="ph ph-table text-xl"></i>
+          <span class="text-[10px] font-semibold">Tabungan</span>
+        </button>
+        <button onclick="switchTab('checklist')" id="nav-checklist" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-sage-600 transition relative">
+          <i class="ph ph-check-square-offset text-xl"></i>
+          <span class="text-[10px] font-semibold">Perlengkapan</span>
+          <span id="navChecklistBadge" class="hidden absolute top-2 right-5 w-2 h-2 rounded-full bg-roseDust-500"></span>
+        </button>
+        <button onclick="switchTab('planner')" id="nav-planner" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-sage-600 transition">
+          <i class="ph ph-sparkle text-xl"></i>
+          <span class="text-[10px] font-semibold">Rekomendasi</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALS & CUSTOM TOAST NOTIFICATIONS                       -->
+  <!-- ========================================================= -->
+
+  <!-- Toast Message Box -->
+  <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div class="bg-sage-800 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 border border-sage-600">
+      <i class="ph-fill ph-check-circle text-emerald-400 text-base"></i>
+      <span id="toastMessage">Tersimpan!</span>
+    </div>
+  </div>
+
+  <!-- Modal: Add to Home Screen (PWA Guide) -->
+  <div id="modal-pwa" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl animate-tab">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-sage-700 text-cream flex items-center justify-center font-editorial font-bold text-base">A&amp;O</div>
+          <div>
+            <h3 class="font-bold text-sm text-slate-800">Tampilkan di Menu HP</h3>
+            <p class="text-[11px] text-slate-500">Buka layaknya aplikasi native di layar utama</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-pwa')" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+
+      <!-- Native Prompt Button (if supported by browser) -->
+      <div id="nativeInstallWrap" class="hidden mb-3">
+        <button id="btnNativeInstall" class="w-full py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md">
+          <i class="ph-bold ph-download-simple text-base"></i>
+          <span>Install Aplikasi Sekarang (1 Klik)</span>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-600">
+        <div class="p-3 rounded-2xl bg-sage-50 border border-sage-200/70">
+          <div class="font-bold text-sage-800 flex items-center gap-1.5 mb-1">
+            <i class="ph-fill ph-android-logo text-base text-emerald-600"></i> Pengguna Android (Chrome)
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-[11px]">
+            <li>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas browser Chrome.</li>
+            <li>Pilih menu <strong>"Tambahkan ke layar utama"</strong> atau <strong>"Install app"</strong>.</li>
+            <li>Ketuk <strong>Tambah / Install</strong>, ikon <em>Aden &amp; Olaa</em> akan muncul di menu HP!</li>
+          </ol>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-roseDust-50 border border-roseDust-200/70">
+          <div class="font-bold text-roseDust-600 flex items-center gap-1.5 mb-1">
+            <i class="ph-fill ph-apple-logo text-base text-slate-800"></i> Pengguna iPhone (Safari)
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-[11px]">
+            <li>Ketuk ikon <strong>Share (kotak dengan panah ke atas)</strong> di bar bawah Safari.</li>
+            <li>Geser ke bawah dan pilih <strong>"Add to Home Screen" (Tambah ke Layar Utama)</strong>.</li>
+            <li>Ketuk <strong>Add</strong> di pojok kanan atas.</li>
+          </ol>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-goldSoft-100/70 border border-goldSoft-400/30 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-semibold text-amber-900 uppercase">Kode Ruang Pasangan (Sync)</div>
+            <div class="font-mono font-bold text-xs text-slate-800">aden-olaa-wedding</div>
+          </div>
+          <button onclick="copyAppLink()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 font-semibold text-[11px] active:scale-95">
+            Salin Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Target Tabungan -->
+  <div id="modal-target" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-tab">
+      <h3 class="font-editorial text-xl font-bold text-sage-800 mb-1">Target Tabungan Nikah</h3>
+      <p class="text-xs text-slate-500 mb-4">Tentukan target total dana yang ingin dikumpulkan berdua.</p>
+      <form id="targetForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nominal Target (Rp)</label>
+          <input type="text" id="inputTargetAmount" inputmode="numeric" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-sm font-bold text-slate-800" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-target')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs">Simpan Target</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Wedding Date -->
+  <div id="modal-date" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-tab">
+      <h3 class="font-editorial text-xl font-bold text-sage-800 mb-1">Tanggal &amp; Rencana Akad</h3>
+      <p class="text-xs text-slate-500 mb-4">Atur tanggal pernikahan untuk hitung mundur otomatis.</p>
+      <form id="dateForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pernikahan</label>
+          <input type="date" id="inputWeddingDate" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-sm font-semibold text-slate-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Lokasi / Acara</label>
+          <input type="text" id="inputVenueNote" placeholder="Contoh: Gedung Serbaguna / KUA" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-xs text-slate-700" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-date')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs">Simpan Tanggal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Checklist Item -->
+  <div id="modal-add-item" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-tab">
+      <h3 class="font-editorial text-xl font-bold text-sage-800 mb-1">Tambah Perlengkapan Baru</h3>
+      <p class="text-xs text-slate-500 mb-4">Tambahkan daftar mahar, seserahan, atau kebutuhan acara.</p>
+      <form id="addItemForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Perlengkapan</label>
+          <input type="text" id="inputItemName" placeholder="Contoh: Kotak Seserahan Akrilik" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-xs font-semibold text-slate-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
+          <select id="inputItemCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-xs font-semibold text-slate-800 bg-white">
+            <option value="Utama & Akad">Utama &amp; Akad</option>
+            <option value="Seserahan & Pakaian">Seserahan &amp; Pakaian</option>
+            <option value="Acara & Dokumentasi">Acara &amp; Dokumentasi</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Biaya (Rp)</label>
+          <input type="text" id="inputItemCost" inputmode="numeric" placeholder="500.000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-xs font-bold text-slate-800" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-add-item')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs">Tambahkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Vendor -->
+  <div id="modal-vendor" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl animate-tab">
+      <h3 class="font-editorial text-xl font-bold text-sage-800 mb-1">Tambah Catatan Vendor</h3>
+      <p class="text-xs text-slate-500 mb-4">Catat kontak vendor agar mudah dihubungi berdua.</p>
+      <form id="vendorForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Vendor</label>
+          <input type="text" id="inputVendorName" placeholder="Contoh: Rias Pengantin Cantika" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
+            <input type="text" id="inputVendorRole" placeholder="MUA / Dekor / Foto" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Status Pembayaran</label>
+            <select id="inputVendorStatus" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white font-semibold">
+              <option value="Survei">Survei / Tanya</option>
+              <option value="Sudah DP">Sudah DP</option>
+              <option value="Lunas">Lunas</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">No. WhatsApp / IG</label>
+          <input type="text" id="inputVendorContact" placeholder="0812xxxx / @vendor" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" onclick="closeModal('modal-vendor')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs">Batal</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-roseDust-500 text-white font-bold text-xs">Simpan Vendor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Savings Row Detail / Delete Confirmation -->
+  <div id="modal-entry-detail" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl animate-tab">
+      <div class="flex items-center justify-between mb-2">
+        <span id="detailSaverBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-800">Aden</span>
+        <button onclick="closeModal('modal-entry-detail')" class="text-slate-400 hover:text-slate-600"><i class="ph-bold ph-x"></i></button>
+      </div>
+      <div id="detailAmount" class="text-2xl font-bold text-slate-800 mt-1">Rp 0</div>
+      <div id="detailDate" class="text-xs text-slate-500 mt-0.5">Tanggal</div>
+      <div id="detailNote" class="mt-3 p-2.5 rounded-xl bg-slate-50 text-xs text-slate-600 border border-slate-100">Catatan</div>
+      <div class="flex gap-2 mt-4">
+        <button onclick="closeModal('modal-entry-detail')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">Tutup</button>
+        <button id="btnConfirmDeleteEntry" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs flex items-center justify-center gap-1">
+          <i class="ph-bold ph-trash"></i> Hapus Data
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FIREBASE REAL-TIME SYNC & APPLICATION LOGIC               -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      getDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Global App State
+    const ROOM_ID = "aden-olaa-wedding";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudReady = false;
+
+    let appState = {
+      settings: {
+        weddingDate: "2026-12-12",
+        venueNote: "Akad & Resepsi Pernikahan",
+        targetSavings: 50000000
+      },
+      savings: [],
+      checklist: [],
+      vendors: [],
+      timelineDone: {}
+    };
+
+    let currentChecklistFilter = "all";
+    let deferredInstallPrompt = null;
+
+    // Default Initial Checklist Items (Seeded automatically on first open)
+    const DEFAULT_CHECKLIST = [
+      { name: "Mahar / Mas Kawin", category: "Utama & Akad", cost: 5000000, checked: false, checkedBy: "" },
+      { name: "Cincin Nikah (Sepasang)", category: "Utama & Akad", cost: 6500000, checked: false, checkedBy: "" },
+      { name: "Uang Awal / DP Gedung & Katering", category: "Utama & Akad", cost: 15000000, checked: false, checkedBy: "" },
+      { name: "Buku Nikah & Administrasi KUA", category: "Utama & Akad", cost: 600000, checked: false, checkedBy: "" },
+      { name: "Perangkat Alat Sholat", category: "Seserahan & Pakaian", cost: 850000, checked: false, checkedBy: "" },
+      { name: "Makeup & Skincare", category: "Seserahan & Pakaian", cost: 1500000, checked: false, checkedBy: "" },
+      { name: "Pakaian & Sepatu Pesta", category: "Seserahan & Pakaian", cost: 2500000, checked: false, checkedBy: "" },
+      { name: "Tas & Aksesoris", category: "Seserahan & Pakaian", cost: 1200000, checked: false, checkedBy: "" },
+      { name: "Dekorasi & Pelaminan", category: "Acara & Dokumentasi", cost: 8000000, checked: false, checkedBy: "" },
+      { name: "Fotografer & Videografer", category: "Acara & Dokumentasi", cost: 4500000, checked: false, checkedBy: "" },
+      { name: "Undangan & Souvenir", category: "Acara & Dokumentasi", cost: 3000000, checked: false, checkedBy: "" }
+    ];
+
+    const TIMELINE_STEPS = [
+      { id: "h12", phase: "H-12 s/d H-9 Bulan", title: "Diskusi Keluarga & Kunci Tanggal", desc: "Menentukan tanggal pernikahan, konsep acara, dan target tabungan bersama." },
+      { id: "h8", phase: "H-8 s/d H-6 Bulan", title: "Booking Gedung, Katering & MUA", desc: "Amankan vendor utama dengan DP agar tanggal tidak diambil orang lain." },
+      { id: "h5", phase: "H-5 s/d H-4 Bulan", title: "Cincin Nikah, Mahar & Seserahan", desc: "Mulai mencicil pembelian cincin nikah dan barang-barang isi seserahan." },
+      { id: "h3", phase: "H-3 s/d H-2 Bulan", title: "Urus Berkas KUA & Cetak Undangan", desc: "Lengkapi surat pengantar nikah (N1-N4) dan mulai desain undangan." },
+      { id: "h1", phase: "H-1 Bulan s/d Hari-H", title: "Final Fitting, Pelunasan & Gladi", desc: "Fitting baju pengantin, pelunasan seluruh vendor, dan jaga kesehatan." }
+    ];
+
+    // =========================================================
+    // FORMATTING HELPERS
+    // =========================================================
+    function formatRupiah(num) {
+      const n = Number(num) || 0;
+      return "Rp " + n.toLocaleString("id-ID");
+    }
+
+    function parseRupiahInput(str) {
+      return Number(String(str).replace(/[^0-9]/g, "")) || 0;
+    }
+
+    function formatInputLive(inputEl) {
+      inputEl.addEventListener("input", () => {
+        const raw = parseRupiahInput(inputEl.value);
+        inputEl.value = raw > 0 ? raw.toLocaleString("id-ID") : "";
+      });
+    }
+
+    function formatDateIndo(dateStr) {
+      if (!dateStr) return "-";
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function formatShortDate(dateStr) {
+      if (!dateStr) return "";
+      const d = new Date(dateStr + "T00:00:00");
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "2-digit" });
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const text = document.getElementById("toastMessage");
+      text.textContent = msg;
+      box.classList.remove("opacity-0", "-translate-y-2");
+      box.classList.add("opacity-100", "translate-y-0");
+      setTimeout(() => {
+        box.classList.remove("opacity-100", "translate-y-0");
+        box.classList.add("opacity-0", "-translate-y-2");
+      }, 2400);
+    }
+
+    // =========================================================
+    // FIRESTORE INITIALIZATION & REAL-TIME LISTENERS
+    // =========================================================
+    async function initCloudSync() {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
+
+      if (!firebaseConfig) {
+        updateSyncBadge(false);
+        seedFallbackDemo();
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Auth before queries
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+        isCloudReady = true;
+        updateSyncBadge(true);
+
+        // RULE 1: Strict public shared path for Aden & Olaa room
+        const settingsDocRef = doc(db, "artifacts", appId, "public", "data", "wedding_rooms", ROOM_ID);
+        const savingsColRef = collection(db, "artifacts", appId, "public", "data", "wedding_savings");
+        const checklistColRef = collection(db, "artifacts", appId, "public", "data", "wedding_checklist");
+        const vendorsColRef = collection(db, "artifacts", appId, "public", "data", "wedding_vendors");
+
+        // Ensure room settings & initial checklist exist
+        const roomSnap = await getDoc(settingsDocRef);
+        if (!roomSnap.exists()) {
+          await setDoc(settingsDocRef, {
+            weddingDate: "2026-12-12",
+            venueNote: "Akad & Resepsi Pernikahan",
+            targetSavings: 50000000,
+            timelineDone: {},
+            seeded: true
+          });
+          for (let i = 0; i < DEFAULT_CHECKLIST.length; i++) {
+            await addDoc(checklistColRef, {
+              ...DEFAULT_CHECKLIST[i],
+              roomId: ROOM_ID,
+              order: i,
+              createdAt: Date.now() + i
+            });
+          }
+        }
+
+        // Listen to Room Settings (Real-time)
+        onSnapshot(settingsDocRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            appState.settings.weddingDate = data.weddingDate || "2026-12-12";
+            appState.settings.venueNote = data.venueNote || "Akad & Resepsi Pernikahan";
+            appState.settings.targetSavings = Number(data.targetSavings) || 50000000;
+            appState.timelineDone = data.timelineDone || {};
+            renderAll();
+          }
+        }, (err) => console.error("Settings sync error:", err));
+
+        // Listen to Savings Entries (RULE 2: Simple collection query, sort in memory)
+        onSnapshot(savingsColRef, (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (d.roomId === ROOM_ID) {
+              items.push({ id: docSnap.id, ...d });
+            }
+          });
+          // Sort chronologically ascending so cumulative balance flows naturally
+          items.sort((a, b) => {
+            if (a.date !== b.date) return a.date.localeCompare(b.date);
+            return (a.createdAt || 0) - (b.createdAt || 0);
+          });
+          appState.savings = items;
+          renderAll();
+        }, (err) => console.error("Savings sync error:", err));
+
+        // Listen to Checklist Items
+        onSnapshot(checklistColRef, (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (d.roomId === ROOM_ID) {
+              items.push({ id: docSnap.id, ...d });
+            }
+          });
+          items.sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (a.createdAt || 0) - (b.createdAt || 0));
+          appState.checklist = items;
+          renderAll();
+        }, (err) => console.error("Checklist sync error:", err));
+
+        // Listen to Vendors
+        onSnapshot(vendorsColRef, (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            const d = docSnap.data();
+            if (d.roomId === ROOM_ID) {
+              items.push({ id: docSnap.id, ...d });
+            }
+          });
+          items.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+          appState.vendors = items;
+          renderAll();
+        }, (err) => console.error("Vendors sync error:", err));
+
+      } catch (error) {
+        console.error("Cloud init failed:", error);
+        updateSyncBadge(false);
+        seedFallbackDemo();
+      }
+    }
+
+    function updateSyncBadge(online) {
+      const badge = document.getElementById("syncStatusDot");
+      if (online) {
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Live Sync`;
+        badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sage-100 text-sage-700";
+      } else {
+        badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Mode Lokal`;
+        badge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800";
+      }
+    }
+
+    function seedFallbackDemo() {
+      appState.checklist = DEFAULT_CHECKLIST.map((item, idx) => ({ id: "local_" + idx, ...item }));
+      renderAll();
+    }
+
+    // =========================================================
+    // CRUD OPERATIONS (CLOUD SYNCED)
+    // =========================================================
+    async function addSavingEntry(saver, amount, date, note) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const payload = {
+        roomId: ROOM_ID,
+        saver,
+        amount: Number(amount),
+        date,
+        note: note.trim(),
+        createdAt: Date.now()
+      };
+
+      if (isCloudReady && currentUser) {
+        const colRef = collection(db, "artifacts", appId, "public", "data", "wedding_savings");
+        await addDoc(colRef, payload);
+      } else {
+        appState.savings.push({ id: "loc_" + Date.now(), ...payload });
+        renderAll();
+      }
+      showToast(`Tabungan ${saver} (${formatRupiah(amount)}) tersimpan!`);
+    }
+
+    async function deleteSavingEntry(id) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      if (isCloudReady && currentUser) {
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_savings", id);
+        await deleteDoc(docRef);
+      } else {
+        appState.savings = appState.savings.filter((s) => s.id !== id);
+        renderAll();
+      }
+      showToast("Data tabungan dihapus");
+    }
+
+    async function toggleChecklistItem(id, currentChecked) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const newVal = !currentChecked;
+      if (isCloudReady && currentUser) {
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_checklist", id);
+        await updateDoc(docRef, {
+          checked: newVal,
+          updatedAt: Date.now()
+        });
+      } else {
+        const item = appState.checklist.find((i) => i.id === id);
+        if (item) item.checked = newVal;
+        renderAll();
+      }
+      if (newVal) showToast("Alhamdulillah, 1 perlengkapan siap! ✓");
+    }
+
+    async function addChecklistItem(name, category, cost) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const payload = {
+        roomId: ROOM_ID,
+        name,
+        category,
+        cost: Number(cost) || 0,
+        checked: false,
+        order: appState.checklist.length + 1,
+        createdAt: Date.now()
+      };
+      if (isCloudReady && currentUser) {
+        const colRef = collection(db, "artifacts", appId, "public", "data", "wedding_checklist");
+        await addDoc(colRef, payload);
+      } else {
+        appState.checklist.push({ id: "chk_" + Date.now(), ...payload });
+        renderAll();
+      }
+      showToast("Item perlengkapan ditambahkan!");
+    }
+
+    async function deleteChecklistItem(id) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      if (isCloudReady && currentUser) {
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_checklist", id);
+        await deleteDoc(docRef);
+      } else {
+        appState.checklist = appState.checklist.filter((i) => i.id !== id);
+        renderAll();
+      }
+      showToast("Item dihapus");
+    }
+
+    async function updateRoomSettings(partialData) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      Object.assign(appState.settings, partialData);
+      if (isCloudReady && currentUser) {
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_rooms", ROOM_ID);
+        await setDoc(docRef, partialData, { merge: true });
+      } else {
+        renderAll();
+      }
+      showToast("Pengaturan diperbarui!");
+    }
+
+    async function toggleTimelineStep(stepId) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const updated = { ...appState.timelineDone, [stepId]: !appState.timelineDone[stepId] };
+      appState.timelineDone = updated;
+      if (isCloudReady && currentUser) {
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_rooms", ROOM_ID);
+        await setDoc(docRef, { timelineDone: updated }, { merge: true });
+      } else {
+        renderAll();
+      }
+    }
+
+    async function addVendor(name, role, status, contact) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      const payload = {
+        roomId: ROOM_ID,
+        name,
+        role,
+        status,
+        contact,
+        createdAt: Date.now()
+      };
+      if (isCloudReady && currentUser) {
+        const colRef = collection(db, "artifacts", appId, "public", "data", "wedding_vendors");
+        await addDoc(colRef, payload);
+      } else {
+        appState.vendors.push({ id: "vnd_" + Date.now(), ...payload });
+        renderAll();
+      }
+      showToast("Vendor berhasil disimpan!");
+    }
+
+    async function cycleVendorStatus(id, currentStatus) {
+      const order = ["Survei", "Sudah DP", "Lunas"];
+      const nextStatus = order[(order.indexOf(currentStatus) + 1) % order.length];
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      if (isCloudReady && currentUser) {
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_vendors", id);
+        await updateDoc(docRef, { status: nextStatus });
+      } else {
+        const v = appState.vendors.find((x) => x.id === id);
+        if (v) v.status = nextStatus;
+        renderAll();
+      }
+      showToast(`Status vendor: ${nextStatus}`);
+    }
+
+    async function deleteVendor(id) {
+      const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+      if (isCloudReady && currentUser) {
+        const docRef = doc(db, "artifacts", appId, "public", "data", "wedding_vendors", id);
+        await deleteDoc(docRef);
+      } else {
+        appState.vendors = appState.vendors.filter((x) => x.id !== id);
+        renderAll();
+      }
+      showToast("Vendor dihapus");
+    }
+
+    // =========================================================
+    // UI RENDERING FUNCTIONS
+    // =========================================================
+    function renderAll() {
+      renderDashboardAndSavings();
+      renderChecklist();
+      renderPlanner();
+    }
+
+    function renderDashboardAndSavings() {
+      // Calculate Totals
+      let totalAden = 0;
+      let countAden = 0;
+      let totalOlaa = 0;
+      let countOlaa = 0;
+      let runningBalance = 0;
+
+      const tbody = document.getElementById("savingsTableBody");
+      tbody.innerHTML = "";
+
+      if (appState.savings.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-8 px-4 text-center text-slate-400">
+              <i class="ph-duotone ph-piggy-bank text-3xl text-sage-300 block mx-auto mb-1"></i>
+              Belum ada catatan tabungan. Yuk mulai setor pertama kali di form atas!
+            </td>
+          </tr>
+        `;
+      } else {
+        appState.savings.forEach((entry, idx) => {
+          const amt = Number(entry.amount) || 0;
+          runningBalance += amt;
+
+          const isAden = entry.saver === "Aden";
+          if (isAden) {
+            totalAden += amt;
+            countAden++;
+          } else {
+            totalOlaa += amt;
+            countOlaa++;
+          }
+
+          const tr = document.createElement("tr");
+          tr.className = "hover:bg-sage-50/70 active:bg-sage-100/70 cursor-pointer transition";
+          tr.onclick = () => openEntryDetail(entry);
+
+          tr.innerHTML = `
+            <td class="py-2.5 px-2.5 text-center font-semibold text-slate-500">
+              <div>${idx + 1}</div>
+              <div class="text-[9px] font-normal text-slate-400">${formatShortDate(entry.date)}</div>
+            </td>
+            <td class="py-2.5 px-2.5 font-semibold ${isAden ? "text-sage-700" : "text-slate-300"}">
+              ${isAden ? formatRupiah(amt) : "-"}
+              ${isAden && entry.note ? `<div class="text-[10px] font-normal text-slate-400 truncate max-w-[95px]">${escapeHtml(entry.note)}</div>` : ""}
+            </td>
+            <td class="py-2.5 px-2.5 font-semibold ${!isAden ? "text-roseDust-600" : "text-slate-300"}">
+              ${!isAden ? formatRupiah(amt) : "-"}
+              ${!isAden && entry.note ? `<div class="text-[10px] font-normal text-slate-400 truncate max-w-[95px]">${escapeHtml(entry.note)}</div>` : ""}
+            </td>
+            <td class="py-2.5 px-3 text-right font-bold text-slate-800">
+              ${formatRupiah(runningBalance)}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      const grandTotal = totalAden + totalOlaa;
+      const target = appState.settings.targetSavings || 50000000;
+      const pct = Math.min(100, Math.round((grandTotal / target) * 100));
+
+      // Update Table Footer & Count
+      document.getElementById("tableEntryCount").textContent = `${appState.savings.length} Setoran`;
+      document.getElementById("tableTotalAden").textContent = formatRupiah(totalAden);
+      document.getElementById("tableTotalOlaa").textContent = formatRupiah(totalOlaa);
+      document.getElementById("tableGrandTotal").textContent = formatRupiah(grandTotal);
+
+      // Update Dashboard Hero & Savings Card
+      document.getElementById("displayWeddingDate").textContent = formatDateIndo(appState.settings.weddingDate);
+      document.getElementById("displayVenueNote").textContent = appState.settings.venueNote;
+      document.getElementById("dashTotalSavings").textContent = formatRupiah(grandTotal);
+      document.getElementById("dashTargetSavings").textContent = formatRupiah(target);
+      document.getElementById("dashSavingsPercent").textContent = `${pct}%`;
+      document.getElementById("dashSavingsBar").style.width = `${pct}%`;
+
+      const remaining = Math.max(0, target - grandTotal);
+      document.getElementById("dashRemainingText").innerHTML = remaining > 0
+        ? `<i class="ph-fill ph-sparkle text-goldSoft-600"></i> <span>Kurang <strong>${formatRupiah(remaining)}</strong> lagi untuk mencapai target!</span>`
+        : `<i class="ph-fill ph-confetti text-emerald-600"></i> <span class="text-emerald-700 font-semibold">Alhamdulillah! Target tabungan nikah sudah tercapai!</span>`;
+
+      // Update Aden vs Olaa Breakdown
+      const adenShare = grandTotal > 0 ? Math.round((totalAden / grandTotal) * 100) : 0;
+      const olaaShare = grandTotal > 0 ? 100 - adenShare : 0;
+
+      document.getElementById("dashAdenTotal").textContent = formatRupiah(totalAden);
+      document.getElementById("dashAdenCount").textContent = `${countAden}x setor`;
+      document.getElementById("dashAdenShareBar").style.width = `${grandTotal > 0 ? adenShare : 50}%`;
+      document.getElementById("dashAdenShareText").textContent = `${adenShare}% dari total`;
+
+      document.getElementById("dashOlaaTotal").textContent = formatRupiah(totalOlaa);
+      document.getElementById("dashOlaaCount").textContent = `${countOlaa}x setor`;
+      document.getElementById("dashOlaaShareBar").style.width = `${grandTotal > 0 ? olaaShare : 50}%`;
+      document.getElementById("dashOlaaShareText").textContent = `${olaaShare}% dari total`;
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+
+      const totalItems = appState.checklist.length;
+      const checkedItems = appState.checklist.filter((i) => i.checked).length;
+      const pct = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
+
+      let totalEstCost = 0;
+      let totalPaidCost = 0;
+      appState.checklist.forEach((item) => {
+        const c = Number(item.cost) || 0;
+        totalEstCost += c;
+        if (item.checked) totalPaidCost += c;
+      });
+
+      // Update Dashboard & Checklist Progress Bars
+      document.getElementById("dashChecklistSummary").textContent = `${checkedItems} dari ${totalItems} item sudah siap`;
+      document.getElementById("dashChecklistBar").style.width = `${pct}%`;
+      document.getElementById("dashChecklistPercent").textContent = `${pct}%`;
+
+      document.getElementById("checklistProgressLabel").textContent = `${checkedItems} dari ${totalItems} perlengkapan siap`;
+      document.getElementById("checklistProgressPct").textContent = `${pct}%`;
+      document.getElementById("checklistMainBar").style.width = `${pct}%`;
+      document.getElementById("checklistEstTotal").textContent = formatRupiah(totalEstCost);
+      document.getElementById("checklistPaidTotal").textContent = formatRupiah(totalPaidCost);
+
+      // Badge on bottom nav if items pending
+      const navBadge = document.getElementById("navChecklistBadge");
+      if (totalItems > checkedItems) navBadge.classList.remove("hidden");
+      else navBadge.classList.add("hidden");
+
+      // Group by Category
+      const categories = ["Utama & Akad", "Seserahan & Pakaian", "Acara & Dokumentasi"];
+      // Include any custom categories if present
+      appState.checklist.forEach((item) => {
+        if (!categories.includes(item.category)) categories.push(item.category);
+      });
+
+      categories.forEach((cat) => {
+        const catItems = appState.checklist.filter((item) => {
+          if (item.category !== cat) return false;
+          if (currentChecklistFilter === "done") return item.checked;
+          if (currentChecklistFilter === "pending") return !item.checked;
+          return true;
+        });
+
+        if (catItems.length === 0) return;
+
+        const catDone = catItems.filter((i) => i.checked).length;
+        const section = document.createElement("div");
+        section.className = "bg-white rounded-3xl p-4 border border-sage-200/80 shadow-xs";
+
+        let catIcon = "ph-rings-wedding";
+        if (cat.includes("Seserahan")) catIcon = "ph-handbag";
+        if (cat.includes("Acara")) catIcon = "ph-camera";
+
+        section.innerHTML = `
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+            <h3 class="font-bold text-xs uppercase tracking-wider text-sage-800 flex items-center gap-1.5">
+              <i class="ph-duotone ${catIcon} text-base text-roseDust-500"></i>
+              <span>${escapeHtml(cat)}</span>
+            </h3>
+            <span class="text-[11px] font-semibold text-sage-700 bg-sage-50 px-2 py-0.5 rounded-full">${catDone}/${catItems.length} Siap</span>
+          </div>
+          <div class="space-y-2" id="cat-list-${cat.replace(/\s+/g, '')}"></div>
+        `;
+
+        const listEl = section.querySelector("div.space-y-2");
+        catItems.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = `flex items-center justify-between p-3 rounded-2xl border transition cursor-pointer select-none ${
+            item.checked
+              ? "bg-sage-50/90 border-sage-300/80"
+              : "bg-cream/50 hover:bg-cream border-slate-200/70"
+          }`;
+
+          row.innerHTML = `
+            <div class="flex items-center gap-3 flex-1 min-w-0" onclick="window._toggleCheck('${item.id}', ${item.checked})">
+              <div class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition ${
+                item.checked
+                  ? "bg-sage-600 text-white shadow-xs"
+                  : "bg-white border-2 border-slate-300 text-transparent"
+              }">
+                <i class="ph-bold ph-check text-xs"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold truncate strike-item ${item.checked ? "checked text-sage-700" : "text-slate-800"}">
+                  ${escapeHtml(item.name)}
+                </div>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span class="text-[10px] text-slate-500">Est: ${formatRupiah(item.cost)}</span>
+                  ${item.checked ? `<span class="text-[9px] font-bold uppercase px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-700">Siap ✓</span>` : ""}
+                </div>
+              </div>
+            </div>
+            <button onclick="event.stopPropagation(); window._deleteCheck('${item.id}')" class="p-1.5 text-slate-300 hover:text-rose-500 transition ml-1" title="Hapus item">
+              <i class="ph ph-trash text-sm"></i>
+            </button>
+          `;
+          listEl.appendChild(row);
+        });
+
+        container.appendChild(section);
+      });
+    }
+
+    function renderPlanner() {
+      // 1. Budgeting & Simulation
+      const grandTotal = appState.savings.reduce((sum, s) => sum + (Number(s.amount) || 0), 0);
+      const totalEstBudget = appState.checklist.reduce((sum, i) => sum + (Number(i.cost) || 0), 0);
+      const remainingItemsCost = appState.checklist
+        .filter((i) => !i.checked)
+        .reduce((sum, i) => sum + (Number(i.cost) || 0), 0);
+
+      const diff = grandTotal - totalEstBudget;
+
+      document.getElementById("simCurrentSavings").textContent = formatRupiah(grandTotal);
+      document.getElementById("simEstBudget").textContent = formatRupiah(totalEstBudget);
+      document.getElementById("simRemainingItemsCost").textContent = formatRupiah(remainingItemsCost);
+
+      const diffBadge = document.getElementById("simDiffBadge");
+      if (diff >= 0) {
+        diffBadge.textContent = `+ ${formatRupiah(diff)} (Aman)`;
+        diffBadge.className = "font-bold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800";
+      } else {
+        diffBadge.textContent = `- ${formatRupiah(Math.abs(diff))} (Kurang)`;
+        diffBadge.className = "font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700";
+      }
+
+      // Monthly savings recommendation until wedding date
+      const targetDate = new Date(appState.settings.weddingDate + "T00:00:00");
+      const now = new Date();
+      const monthsLeft = Math.max(1, Math.round((targetDate - now) / (1000 * 60 * 60 * 24 * 30)));
+      const shortfall = Math.max(0, Math.max(appState.settings.targetSavings, totalEstBudget) - grandTotal);
+
+      const adviceText = document.getElementById("simAdviceText");
+      if (shortfall > 0) {
+        const perMonth = Math.ceil(shortfall / monthsLeft);
+        const perPerson = Math.ceil(perMonth / 2);
+        adviceText.innerHTML = `Tersisa sekitar <strong>${monthsLeft} bulan</strong> menuju hari H. Rekomendasi menabung: <strong>${formatRupiah(perMonth)}/bulan</strong> (atau <strong>${formatRupiah(perPerson)}</strong> per orang untuk Aden &amp; Olaa).`;
+      } else {
+        adviceText.innerHTML = `Luar biasa! Dana tabungan saat ini sudah mencukupi seluruh estimasi kebutuhan perlengkapan &amp; acara.`;
+      }
+
+      // 2. Vendors List
+      const vendorContainer = document.getElementById("vendorListContainer");
+      vendorContainer.innerHTML = "";
+      if (appState.vendors.length === 0) {
+        vendorContainer.innerHTML = `
+          <div class="text-center py-4 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+            Belum ada vendor dicatat. Klik <strong>+ Vendor</strong> untuk menyimpan kontak WO, Katering, atau MUA.
+          </div>
+        `;
+      } else {
+        appState.vendors.forEach((v) => {
+          let statusStyle = "bg-slate-100 text-slate-600";
+          if (v.status === "Sudah DP") statusStyle = "bg-amber-100 text-amber-800";
+          if (v.status === "Lunas") statusStyle = "bg-emerald-100 text-emerald-700";
+
+          const card = document.createElement("div");
+          card.className = "flex items-center justify-between p-3 rounded-2xl bg-cream/70 border border-sage-200/60";
+          card.innerHTML = `
+            <div class="min-w-0 pr-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(v.name)}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">${escapeHtml(v.role)}</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                <i class="ph ph-phone"></i>
+                <span>${escapeHtml(v.contact || "Belum ada kontak")}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="window._cycleVendor('${v.id}', '${v.status}')" class="text-[10px] font-bold px-2.5 py-1 rounded-full ${statusStyle} transition active:scale-95" title="Klik untuk ubah status">
+                ${escapeHtml(v.status)}
+              </button>
+              <button onclick="window._deleteVendor('${v.id}')" class="p-1 text-slate-300 hover:text-rose-500">
+                <i class="ph ph-trash text-sm"></i>
+              </button>
+            </div>
+          `;
+          vendorContainer.appendChild(card);
+        });
+      }
+
+      // 3. Timeline Steps
+      const timelineContainer = document.getElementById("timelineContainer");
+      timelineContainer.innerHTML = "";
+      TIMELINE_STEPS.forEach((step) => {
+        const done = !!appState.timelineDone[step.id];
+        const row = document.createElement("div");
+        row.onclick = () => toggleTimelineStep(step.id);
+        row.className = `cursor-pointer p-3 rounded-2xl border transition flex items-start gap-3 ${
+          done ? "bg-sage-50 border-sage-300" : "bg-white border-slate-200/80 hover:bg-slate-50"
+        }`;
+        row.innerHTML = `
+          <div class="w-5 h-5 rounded-full mt-0.5 flex items-center justify-center shrink-0 ${
+            done ? "bg-sage-600 text-white" : "border-2 border-slate-300"
+          }">
+            ${done ? `<i class="ph-bold ph-check text-[10px]"></i>` : ""}
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-roseDust-600">${step.phase}</span>
+            <h4 class="text-xs font-bold ${done ? "line-through text-sage-700" : "text-slate-800"}">${step.title}</h4>
+            <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${step.desc}</p>
+          </div>
+        `;
+        timelineContainer.appendChild(row);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================
+    // COUNTDOWN TIMER LOOP
+    // =========================================================
+    function startCountdownLoop() {
+      function tick() {
+        const target = new Date(appState.settings.weddingDate + "T08:00:00").getTime();
+        const now = Date.now();
+        const diff = Math.max(0, target - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById("cd-days").textContent = days;
+        document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    // =========================================================
+    // NAVIGATION & MODAL CONTROLLERS (GLOBAL WINDOW HOOKS)
+    // =========================================================
+    window.switchTab = function (tabName) {
+      const tabs = ["home", "savings", "checklist", "planner"];
+      tabs.forEach((t) => {
+        const sec = document.getElementById("tab-" + t);
+        const btn = document.getElementById("nav-" + t);
+        if (t === tabName) {
+          sec.classList.remove("hidden");
+          btn.classList.remove("text-slate-400");
+          btn.classList.add("text-sage-700");
+          const icon = btn.querySelector("i");
+          if (icon) icon.className = icon.className.replace("ph ", "ph-fill ");
+        } else {
+          sec.classList.add("hidden");
+          btn.classList.add("text-slate-400");
+          btn.classList.remove("text-sage-700");
+          const icon = btn.querySelector("i");
+          if (icon) icon.className = icon.className.replace("ph-fill ", "ph ");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.setQuickAmount = function (val) {
+      const el = document.getElementById("inputAmount");
+      const current = parseRupiahInput(el.value);
+      const next = current + val;
+      el.value = next.toLocaleString("id-ID");
+    };
+
+    window.setChecklistFilter = function (filter) {
+      currentChecklistFilter = filter;
+      ["all", "pending", "done"].forEach((f) => {
+        const btn = document.getElementById("filter-" + f);
+        if (f === filter) {
+          btn.className = "filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-sage-700 text-white transition";
+        } else {
+          btn.className = "filter-pill px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 transition";
+        }
+      });
+      renderChecklist();
+    };
+
+    window.openPwaModal = () => document.getElementById("modal-pwa").classList.remove("hidden");
+    window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
+
+    window.openTargetModal = () => {
+      document.getElementById("inputTargetAmount").value = appState.settings.targetSavings.toLocaleString("id-ID");
+      document.getElementById("modal-target").classList.remove("hidden");
+    };
+
+    window.openDateModal = () => {
+      document.getElementById("inputWeddingDate").value = appState.settings.weddingDate;
+      document.getElementById("inputVenueNote").value = appState.settings.venueNote;
+      document.getElementById("modal-date").classList.remove("hidden");
+    };
+
+    window.openAddItemModal = () => {
+      document.getElementById("addItemForm").reset();
+      document.getElementById("modal-add-item").classList.remove("hidden");
+    };
+
+    window.openVendorModal = () => {
+      document.getElementById("vendorForm").reset();
+      document.getElementById("modal-vendor").classList.remove("hidden");
+    };
+
+    function openEntryDetail(entry) {
+      const isAden = entry.saver === "Aden";
+      const badge = document.getElementById("detailSaverBadge");
+      badge.textContent = `Setoran ${entry.saver}`;
+      badge.className = isAden
+        ? "text-xs font-bold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-800"
+        : "text-xs font-bold px-2.5 py-0.5 rounded-full bg-roseDust-100 text-roseDust-600";
+
+      document.getElementById("detailAmount").textContent = formatRupiah(entry.amount);
+      document.getElementById("detailDate").textContent = formatDateIndo(entry.date);
+      document.getElementById("detailNote").textContent = entry.note || "Tidak ada catatan tambahan.";
+
+      const delBtn = document.getElementById("btnConfirmDeleteEntry");
+      delBtn.onclick = async () => {
+        await deleteSavingEntry(entry.id);
+        closeModal("modal-entry-detail");
+      };
+
+      document.getElementById("modal-entry-detail").classList.remove("hidden");
+    }
+
+    window.copyAppLink = function () {
+      const temp = document.createElement("textarea");
+      temp.value = window.location.href;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast("Link aplikasi berhasil disalin!");
+    };
+
+    // Expose inline action hooks
+    window._toggleCheck = toggleChecklistItem;
+    window._deleteCheck = deleteChecklistItem;
+    window._cycleVendor = cycleVendorStatus;
+    window._deleteVendor = deleteVendor;
+
+    // =========================================================
+    // FORM SUBMISSIONS & PWA INSTALL HANDLER
+    // =========================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set today's date as default on savings input
+      const todayIso = new Date().toISOString().split("T")[0];
+      document.getElementById("inputDate").value = todayIso;
+
+      // Live Rupiah formatting on numeric fields
+      formatInputLive(document.getElementById("inputAmount"));
+      formatInputLive(document.getElementById("inputTargetAmount"));
+      formatInputLive(document.getElementById("inputItemCost"));
+
+      // Savings Form Submit
+      document.getElementById("savingsForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const saver = document.querySelector('input[name="saver"]:checked').value;
+        const amount = parseRupiahInput(document.getElementById("inputAmount").value);
+        const date = document.getElementById("inputDate").value;
+        const note = document.getElementById("inputNote").value;
+
+        if (amount <= 0) {
+          showToast("Masukkan nominal tabungan terlebih dahulu");
+          return;
+        }
+
+        await addSavingEntry(saver, amount, date, note);
+        document.getElementById("inputAmount").value = "";
+        document.getElementById("inputNote").value = "";
+      });
+
+      // Target Form Submit
+      document.getElementById("targetForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const newTarget = parseRupiahInput(document.getElementById("inputTargetAmount").value);
+        if (newTarget > 0) {
+          await updateRoomSettings({ targetSavings: newTarget });
+          closeModal("modal-target");
+        }
+      });
+
+      // Date Form Submit
+      document.getElementById("dateForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const newDate = document.getElementById("inputWeddingDate").value;
+        const newNote = document.getElementById("inputVenueNote").value;
+        if (newDate) {
+          await updateRoomSettings({
+            weddingDate: newDate,
+            venueNote: newNote || "Akad & Resepsi Pernikahan"
+          });
+          closeModal("modal-date");
+        }
+      });
+
+      // Add Checklist Item Form Submit
+      document.getElementById("addItemForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("inputItemName").value.trim();
+        const cat = document.getElementById("inputItemCategory").value;
+        const cost = parseRupiahInput(document.getElementById("inputItemCost").value);
+        if (name) {
+          await addChecklistItem(name, cat, cost);
+          closeModal("modal-add-item");
+        }
+      });
+
+      // Vendor Form Submit
+      document.getElementById("vendorForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = document.getElementById("inputVendorName").value.trim();
+        const role = document.getElementById("inputVendorRole").value.trim();
+        const status = document.getElementById("inputVendorStatus").value;
+        const contact = document.getElementById("inputVendorContact").value.trim();
+        if (name && role) {
+          await addVendor(name, role, status, contact);
+          closeModal("modal-vendor");
+        }
+      });
+
+      // Dynamic PWA Manifest Injection for Android Chrome Installability
+      const manifestObj = {
+        name: "Aden & Olaa — Wedding Planner & Tabungan",
+        short_name: "Aden & Olaa",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#FAF7F2",
+        theme_color: "#5F7A61",
+        icons: [
+          {
+            src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%235F7A61'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='160' font-weight='bold' fill='%23FAF7F2'%3EA%26amp;O%3C/text%3E%3C/svg%3E",
+            sizes: "512x512",
+            type: "image/svg+xml"
+          }
+        ]
+      };
+      const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      const manifestLink = document.createElement("link");
+      manifestLink.rel = "manifest";
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+
+      // Capture native install prompt if available
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.getElementById("nativeInstallWrap").classList.remove("hidden");
+      });
+
+      document.getElementById("btnNativeInstall").addEventListener("click", async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === "accepted") {
+          showToast("Aplikasi sedang dipasang ke menu HP!");
+          closeModal("modal-pwa");
+        }
+        deferredInstallPrompt = null;
+      });
+
+      // Start countdown & real-time cloud sync
+      startCountdownLoop();
+      initCloudSync();
+    });
+  </script>
+</body>
+</html>
