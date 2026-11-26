@@ -1318,7 +1318,7 @@
         appState.savings.push({ id: "loc_" + Date.now(), ...payload });
         renderAll();
       }
-      await recordActivity(saver, `menabung ${formatRupiah(amount)} (${payload.pos})`);
+      recordActivity(saver, `menabung ${formatRupiah(amount)} (${payload.pos})`);
       showToast(`Tabungan ${saver} (${formatRupiah(amount)}) tersimpan!`);
     }
 
@@ -1331,7 +1331,7 @@
         appState.savings = appState.savings.filter((s) => s.id !== entry.id);
         renderAll();
       }
-      await recordActivity(entry.saver || "Bersama", `menghapus setoran ${formatRupiah(entry.amount)}`);
+      recordActivity(entry.saver || "Bersama", `menghapus setoran ${formatRupiah(entry.amount)}`);
       showToast("Data tabungan dihapus");
     }
 
@@ -1369,10 +1369,10 @@
       }
 
       if (newChecked) {
-        await recordActivity("Bersama", `menandai siap: ${item.name} (${formatRupiah(finalActual)})`);
+        recordActivity("Bersama", `menandai siap: ${item.name} (${formatRupiah(finalActual)})`);
         showToast("Alhamdulillah, 1 perlengkapan siap! ✓");
       } else {
-        await recordActivity("Bersama", `membatalkan ceklis: ${item.name}`);
+        recordActivity("Bersama", `membatalkan ceklis: ${item.name}`);
         showToast("Ceklis dibatalkan");
       }
     }
@@ -1396,7 +1396,7 @@
         appState.checklist.push({ id: "chk_" + Date.now(), ...payload });
         renderAll();
       }
-      await recordActivity("Bersama", `menambah perlengkapan: ${name}`);
+      recordActivity("Bersama", `menambah perlengkapan: ${name}`);
       showToast("Item perlengkapan ditambahkan!");
     }
 
@@ -1409,7 +1409,7 @@
         appState.checklist = appState.checklist.filter((i) => i.id !== item.id);
         renderAll();
       }
-      await recordActivity("Bersama", `menghapus item: ${item.name}`);
+      recordActivity("Bersama", `menghapus item: ${item.name}`);
       showToast("Item dihapus");
     }
 
@@ -1422,7 +1422,7 @@
       } else {
         renderAll();
       }
-      if (logMsg) await recordActivity("Bersama", logMsg);
+      if (logMsg) recordActivity("Bersama", logMsg);
       showToast("Pengaturan diperbarui!");
     }
 
@@ -1439,7 +1439,7 @@
         renderAll();
       }
       if (step) {
-        await recordActivity("Bersama", `${nextVal ? "menyelesaikan" : "membuka"} tahap: ${step.title}`);
+        recordActivity("Bersama", `${nextVal ? "menyelesaikan" : "membuka"} tahap: ${step.title}`);
       }
     }
 
@@ -1462,7 +1462,7 @@
         appState.vendors.push({ id: "vnd_" + Date.now(), ...payload });
         renderAll();
       }
-      await recordActivity("Bersama", `menambah vendor ${name} (${status})`);
+      recordActivity("Bersama", `menambah vendor ${name} (${status})`);
       showToast("Vendor berhasil disimpan!");
     }
 
@@ -1479,7 +1479,7 @@
         renderAll();
       }
       if (vendor) {
-        await recordActivity("Bersama", `mengubah status ${vendor.name} menjadi ${nextStatus}`);
+        recordActivity("Bersama", `mengubah status ${vendor.name} menjadi ${nextStatus}`);
       }
       showToast(`Status vendor: ${nextStatus}`);
     }
@@ -1493,7 +1493,7 @@
         appState.vendors = appState.vendors.filter((x) => x.id !== vendor.id);
         renderAll();
       }
-      await recordActivity("Bersama", `menghapus vendor ${vendor.name}`);
+      recordActivity("Bersama", `menghapus vendor ${vendor.name}`);
       showToast("Vendor dihapus");
     }
 
@@ -1892,9 +1892,8 @@
           bal
         ]);
       });
-      const csvContent = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("
-");
-      const blob = new Blob(["﻿" + csvContent], { type: "text/csv;charset=utf-8;" });
+      const csvContent = rows.map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
@@ -1917,8 +1916,7 @@
         `• Total Tabungan: *${formatRupiah(total)}*`,
         `• Target: ${formatRupiah(appState.settings.targetSavings)}`,
         `• Perlengkapan Siap: ${doneItems}/${appState.checklist.length} item`
-      ].join("
-");
+      ].join("\n");
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).catch(() => {});
@@ -2091,6 +2089,13 @@
     // =========================================================
     // FORM SUBMISSIONS & PWA INSTALL HANDLER
     // =========================================================
+    window.addEventListener("error", (ev) => {
+      console.error("Runtime error:", ev.error || ev.message);
+    });
+    window.addEventListener("unhandledrejection", (ev) => {
+      console.error("Unhandled promise error:", ev.reason);
+    });
+
     document.addEventListener("DOMContentLoaded", () => {
       initPinGate();
 
@@ -2228,7 +2233,7 @@
         document.getElementById("nativeInstallWrap").classList.remove("hidden");
       });
 
-      document.getElementById("btnNativeInstall").addEventListener("click", async () => {
+      document.getElementById("btnNativeInstall")?.addEventListener("click", async () => {
         if (!deferredInstallPrompt) return;
         deferredInstallPrompt.prompt();
         const { outcome } = await deferredInstallPrompt.userChoice;
