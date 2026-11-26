@@ -411,7 +411,14 @@
               <button type="button" onclick="setQuickAmount(2000000)" class="shrink-0 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-sage-100 text-slate-600 hover:text-sage-800 transition">+2 Juta</button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div>
+                <label for="inputTxType" class="block text-[11px] font-semibold text-slate-600 mb-1">Jenis Transaksi</label>
+                <select id="inputTxType" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-xs font-semibold text-slate-700 bg-white">
+                  <option value="Setor">+ Setor Tabungan</option>
+                  <option value="Pakai">- Pakai / DP / Belanja</option>
+                </select>
+              </div>
               <div>
                 <label for="inputPos" class="block text-[11px] font-semibold text-slate-600 mb-1">Pos Prioritas</label>
                 <select id="inputPos" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sage-600 outline-none text-xs font-semibold text-slate-700 bg-white">
@@ -423,7 +430,7 @@
               </div>
               <div>
                 <label for="inputNote" class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Singkat (Opsional)</label>
-                <input type="text" id="inputNote" placeholder="Contoh: Gajian bulan ini"
+                <input type="text" id="inputNote" placeholder="Contoh: Gajian / DP MUA"
                   class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:border-sage-600 focus:ring-2 focus:ring-sage-600/20 outline-none text-xs text-slate-700 transition" />
               </div>
             </div>
@@ -442,13 +449,20 @@
               <h3 class="font-bold text-sm text-sage-800">Tabel Riwayat Tabungan</h3>
               <p class="text-[11px] text-slate-500">Klik baris untuk lihat detail / hapus jika salah</p>
             </div>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap justify-end">
               <button onclick="exportSummaryText()" title="Salin Ringkasan Teks" class="p-1.5 rounded-lg bg-white border border-sage-200 text-sage-700 hover:bg-sage-100 text-xs active:scale-95">
                 <i class="ph-bold ph-copy"></i>
               </button>
               <button onclick="exportSavingsCsv()" title="Download CSV" class="p-1.5 rounded-lg bg-white border border-sage-200 text-sage-700 hover:bg-sage-100 text-xs active:scale-95">
-                <i class="ph-bold ph-download-simple"></i>
+                <i class="ph-bold ph-file-csv"></i>
               </button>
+              <button onclick="exportBackupJson()" title="Backup Data JSON" class="p-1.5 rounded-lg bg-white border border-sage-200 text-sage-700 hover:bg-sage-100 text-xs active:scale-95">
+                <i class="ph-bold ph-cloud-arrow-down"></i>
+              </button>
+              <button onclick="document.getElementById('inputRestoreJson').click()" title="Restore Data JSON" class="p-1.5 rounded-lg bg-white border border-sage-200 text-sage-700 hover:bg-sage-100 text-xs active:scale-95">
+                <i class="ph-bold ph-cloud-arrow-up"></i>
+              </button>
+              <input type="file" id="inputRestoreJson" accept="application/json,.json" class="hidden" />
               <span id="tableEntryCount" class="text-xs font-bold bg-white text-sage-700 px-2.5 py-1 rounded-full border border-sage-200">0 Data</span>
             </div>
           </div>
@@ -1299,12 +1313,15 @@
     // =========================================================
     // CRUD OPERATIONS (CLOUD SYNCED)
     // =========================================================
-    async function addSavingEntry(saver, amount, date, note, pos) {
+    async function addSavingEntry(saver, amount, date, note, pos, txType = "Setor") {
       const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
+      const isExpense = txType === "Pakai";
+      const signedAmount = isExpense ? -Math.abs(Number(amount)) : Math.abs(Number(amount));
       const payload = {
         roomId: ROOM_ID,
         saver,
-        amount: Number(amount),
+        txType: isExpense ? "Pakai" : "Setor",
+        amount: signedAmount,
         date,
         pos: pos || "Tabungan Umum",
         note: note.trim(),
@@ -1318,8 +1335,9 @@
         appState.savings.push({ id: "loc_" + Date.now(), ...payload });
         renderAll();
       }
-      recordActivity(saver, `menabung ${formatRupiah(amount)} (${payload.pos})`);
-      showToast(`Tabungan ${saver} (${formatRupiah(amount)}) tersimpan!`);
+      const verb = isExpense ? `memakai dana ${formatRupiah(Math.abs(amount))}` : `menabung ${formatRupiah(Math.abs(amount))}`;
+      recordActivity(saver, `${verb} (${payload.pos})`);
+      showToast(isExpense ? `Pengeluaran ${formatRupiah(Math.abs(amount))} tercatat!` : `Tabungan ${saver} (${formatRupiah(Math.abs(amount))}) tersimpan!`);
     }
 
     async function deleteSavingEntry(entry) {
@@ -1572,7 +1590,13 @@
           tr.className = "hover:bg-sage-50/70 active:bg-sage-100/70 cursor-pointer transition";
           tr.onclick = () => openEntryDetail(entry);
 
-          const metaBits = [entry.pos && entry.pos !== "Tabungan Umum" ? entry.pos : "", entry.note || ""]
+          const isExpense = amt < 0 || entry.txType === "Pakai";
+          const fmtSigned = (v) => (v < 0 ? `- ${formatRupiah(Math.abs(v))}` : formatRupiah(v));
+          const metaBits = [
+            isExpense ? "Pakai/DP" : "",
+            entry.pos && entry.pos !== "Tabungan Umum" ? entry.pos : "",
+            entry.note || ""
+          ]
             .filter(Boolean)
             .join(" • ");
 
@@ -1581,16 +1605,16 @@
               <div>${idx + 1}</div>
               <div class="text-[9px] font-normal text-slate-400">${formatShortDate(entry.date)}</div>
             </td>
-            <td class="py-2.5 px-2.5 font-semibold ${isAden ? "text-sage-700" : "text-slate-300"}">
-              ${isAden ? formatRupiah(amt) : "-"}
+            <td class="py-2.5 px-2.5 font-semibold ${isAden ? (isExpense ? "text-rose-600" : "text-sage-700") : "text-slate-300"}">
+              ${isAden ? fmtSigned(amt) : "-"}
               ${isAden && metaBits ? `<div class="text-[10px] font-normal text-slate-400 truncate max-w-[95px]">${escapeHtml(metaBits)}</div>` : ""}
             </td>
-            <td class="py-2.5 px-2.5 font-semibold ${!isAden ? "text-roseDust-600" : "text-slate-300"}">
-              ${!isAden ? formatRupiah(amt) : "-"}
+            <td class="py-2.5 px-2.5 font-semibold ${!isAden ? (isExpense ? "text-rose-600" : "text-roseDust-600") : "text-slate-300"}">
+              ${!isAden ? fmtSigned(amt) : "-"}
               ${!isAden && metaBits ? `<div class="text-[10px] font-normal text-slate-400 truncate max-w-[95px]">${escapeHtml(metaBits)}</div>` : ""}
             </td>
-            <td class="py-2.5 px-3 text-right font-bold text-slate-800">
-              ${formatRupiah(runningBalance)}
+            <td class="py-2.5 px-3 text-right font-bold ${runningBalance < 0 ? "text-rose-600" : "text-slate-800"}">
+              ${fmtSigned(runningBalance)}
             </td>
           `;
           tbody.appendChild(tr);
@@ -1874,6 +1898,68 @@
     // =========================================================
     // EXPORT HELPERS (CSV & WHATSAPP SUMMARY)
     // =========================================================
+    window.exportBackupJson = function () {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        roomId: ROOM_ID,
+        settings: appState.settings,
+        savings: appState.savings,
+        checklist: appState.checklist,
+        vendors: appState.vendors,
+        activities: appState.activities || [],
+        timelineDone: appState.timelineDone || {}
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `backup-aden-olaa-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File backup JSON berhasil diunduh!");
+    };
+
+    async function restoreBackupData(rawObj) {
+      if (!rawObj || typeof rawObj !== "object") {
+        showToast("Format file JSON tidak valid");
+        return;
+      }
+      const nextSettings = {
+        weddingDate: rawObj.settings?.weddingDate || appState.settings.weddingDate,
+        venueNote: rawObj.settings?.venueNote || appState.settings.venueNote,
+        targetSavings: Number(rawObj.settings?.targetSavings) || appState.settings.targetSavings,
+        monthlyTarget: Number(rawObj.settings?.monthlyTarget) || appState.settings.monthlyTarget
+      };
+      const nextSavings = Array.isArray(rawObj.savings) ? rawObj.savings : [];
+      const nextChecklist = Array.isArray(rawObj.checklist) ? rawObj.checklist : [];
+      const nextVendors = Array.isArray(rawObj.vendors) ? rawObj.vendors : [];
+      const nextTimeline = rawObj.timelineDone && typeof rawObj.timelineDone === "object" ? rawObj.timelineDone : {};
+      const nextActivities = Array.isArray(rawObj.activities) ? rawObj.activities : [];
+
+      appState.settings = nextSettings;
+      appState.savings = nextSavings;
+      appState.checklist = nextChecklist;
+      appState.vendors = nextVendors;
+      appState.timelineDone = nextTimeline;
+      appState.activities = nextActivities;
+      renderAll();
+
+      if (isCloudReady && currentUser) {
+        const appId = typeof __app_id !== "undefined" ? __app_id : "weplanner-63948";
+        try {
+          const roomRef = doc(db, "artifacts", appId, "public", "data", "wedding_rooms", ROOM_ID);
+          await setDoc(roomRef, {
+            ...nextSettings,
+            timelineDone: nextTimeline,
+            activities: nextActivities
+          }, { merge: true });
+        } catch (e) {
+          console.error("Restore room error:", e);
+        }
+      }
+      showToast("Data backup berhasil dipulihkan!");
+    }
+
     window.exportSavingsCsv = function () {
       const rows = [["No", "Tanggal", "Aden", "Olaa", "Pos", "Catatan", "Saldo"]];
       let bal = 0;
@@ -2140,23 +2226,75 @@
         await applyChecklistToggle(itemRef, true, rawActual);
       });
 
+      document.getElementById("inputRestoreJson")?.addEventListener("change", (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || "{}"));
+            askDeleteConfirm(
+              `Pulihkan data dari file "${file.name}"? Tampilan saat ini akan diganti dengan isi file backup.`,
+              () => restoreBackupData(parsed)
+            );
+          } catch (_) {
+            showToast("Gagal membaca file JSON");
+          }
+        };
+        reader.readAsText(file);
+        ev.target.value = "";
+      });
+
+      let isSubmittingSavings = false;
       document.getElementById("savingsForm").addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (isSubmittingSavings) return;
         const saver = document.querySelector('input[name="saver"]:checked').value;
         const amount = parseRupiahInput(document.getElementById("inputAmount").value);
         const date = document.getElementById("inputDate").value;
+        const txType = document.getElementById("inputTxType")?.value || "Setor";
         const pos = document.getElementById("inputPos").value;
         const note = document.getElementById("inputNote").value;
 
         if (amount <= 0) {
-          showToast("Masukkan nominal tabungan terlebih dahulu");
+          showToast("Masukkan nominal terlebih dahulu");
           return;
         }
 
-        await addSavingEntry(saver, amount, date, note, pos);
-        document.getElementById("inputAmount").value = "";
-        document.getElementById("inputNote").value = "";
+        isSubmittingSavings = true;
+        const btn = document.getElementById("btnSubmitSavings");
+        if (btn) btn.disabled = true;
+        try {
+          await addSavingEntry(saver, amount, date, note, pos, txType);
+          document.getElementById("inputAmount").value = "";
+          document.getElementById("inputNote").value = "";
+        } finally {
+          isSubmittingSavings = false;
+          if (btn) btn.disabled = false;
+        }
       });
+
+      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+        const swCode = `
+          const CACHE_NAME = "aden-olaa-v1";
+          self.addEventListener("install", (event) => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(["./", "./logo.png"]).catch(() => {}))
+            );
+            self.skipWaiting();
+          });
+          self.addEventListener("activate", (event) => {
+            event.waitUntil(
+              caches.keys().then((keys) =>
+                Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+              )
+            );
+            self.clients.claim();
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
 
       document.getElementById("targetForm").addEventListener("submit", async (e) => {
         e.preventDefault();
